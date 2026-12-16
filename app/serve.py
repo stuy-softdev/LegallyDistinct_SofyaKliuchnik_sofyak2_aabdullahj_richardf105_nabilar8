@@ -17,6 +17,35 @@ app.secret_key = "Legally Distinct"
 
 @app.route("/")
 def index():
-    return "hi"
+    return render_template("home.html")
 
-app.run()
+@app.route("/faq")
+def faq():
+    return render_template("faq.html")
+
+@app.route("/auth", methods=["POST"])
+def authenticate():
+    return auth.auth()
+
+@app.route("/login")
+def login():
+    return auth.login()
+
+@app.route("/logout")
+def logout():
+    return auth.logout()
+
+@app.route("/signup")
+def signup():
+    return auth.signup()
+
+@app.route("/profile")
+def profile():
+    direction = auth.checkSession(True)
+    if direction:
+        return redirect(url_for(direction))
+    return f"Hello {session['username']}!"
+
+if __name__ == "__main__":
+    app.debug = True
+    app.run()

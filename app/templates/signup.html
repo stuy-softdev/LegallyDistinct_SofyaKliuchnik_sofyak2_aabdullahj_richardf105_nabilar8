@@ -1,54 +1,47 @@
-<!DOCTYPE html>
-
+{% extends "base.html" %}
+{% block title %}{{ page|capitalize }}{% endblock %}
+{% block content %}
 <html>
   <head>
     <title>
       {% if page == "Log in" %}
-        Log in
+      Log in
       {% elif page == "Sign up" %}
-        Sign up
+      Sign up
       {% endif %}
     </title>
     <link rel="stylesheet" href="static/style.css">
   </head>
   <body>
-  
-    <div id="header">
-    <h1>
-    <a href="/">
-    <img alt="logo" id="logo" src="static/images/flag.png">
-    <span>Formula 0</span></a>
-    </h1>
-    </div>
-    <nav><br></nav>
-  
+
     <div id = "inner">
-    <h1>
-      {% if page == "login" %}
-        Log in
-      {% elif page == "signup" %}
-        Sign up
-      {% endif %}
-    </h1>
-
-    <form action="/auth" method="POST">
-      <label for="username">Username:</label><input type="text" name="username"><br>
-      <label for="password">Password:</label><input type="password" name="password"><br><br>
-      
-        <p>
+      <h1>
         {% if page == "login" %}
-          Don't have an account yet? <a class="ignore" href="/signup">Sign up</a>
+        Log in
         {% elif page == "signup" %}
-          Have an account already? <a class="ignore" href="/login">Log in</a>
+        Sign up
         {% endif %}
-        </p>
-          
-      <input type="hidden" name="page" value={{page}}>
-      <input type="submit" name="Submit">
-    </form>
+      </h1>
 
-    <p>{{error}}</p>
+      <form action="/auth" method="POST">
+        <label for="username">Username:</label><input type="text" name="username"><br>
+        <label for="password">Password:</label><input type="password" name="password"><br><br>
+
+        <p>
+          {% if page == "login" %}
+          Don't have an account yet? <a class="ignore" href="/signup">Sign up</a>
+          {% elif page == "signup" %}
+          Have an account already? <a class="ignore" href="/login">Log in</a>
+          {% endif %}
+        </p>
+
+        <input type="hidden" name="page" value={{page}}>
+        <input type="submit" name="Submit">
+      </form>
+
+      <p>{{error}}</p>
     </div>
   </body>
 
 </html>
+{% endblock %}

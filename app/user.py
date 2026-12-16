@@ -41,7 +41,7 @@ def addUser(handle: str, password: str):
         db.close() 
         return "ERROR: username in use!" 
     else: 
-        c.execute("INSERT INTO users (username, password, storyIDs) VALUES(?, ?, ?);", (handle, password, ids)) 
+        c.execute("INSERT INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);", (handle, password, 0, 0, 0)) 
         db.commit() 
         db.close() 
         print("new user created") 
@@ -60,7 +60,7 @@ def deleteUser(handle: str, password: str):
     result = checkHandle(handle) 
     #print(result) 
     if result and result[1] == password: # exists and password match 
-        c.execute("DELETE FROM users WHERE username = ? AND password = ?;", (handle, password)) 
+        c.execute("DELETE FROM users WHERE user_id = ? AND password_hash = ?;", (handle, password)) 
         db.commit() 
         db.close() 
         print("deletion completed") 

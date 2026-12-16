@@ -14,3 +14,9 @@ import user
 
 app = Flask(__name__)
 app.secret_key = "Legally Distinct"
+
+@app.route("/")
+def index():
+    return "hi"
+
+app.run()

@@ -16,9 +16,8 @@ called as "if checkSession(True/False): return redirect(url_for(checkSession(Tru
 """
 def checkSession(restricted: bool): # restricted = True, if page is restricted to logged-in users only
     loggedin = 'username' in session
-    if restricted and not loggedin: return 'index'
-    #print("you're signed in"+str(restricted))
-    if not restricted and loggedin: return 'profile'
+    if restricted and not loggedin: return 'login'
+    if not restricted and loggedin: return 'index'
     else: return None
 
 def login():
@@ -49,13 +48,13 @@ def auth():
             msg = user.checkUserLogin(username, password)
             if (len(msg) == 0): # empty string means user matched in db
                 session["username"] = username
-                return redirect(url_for("profile"))
+                return redirect(url_for("index"))
             return redirect(url_for("login", msg=msg))
         elif page == "signup":
             msg = user.addUser(username, password) # user.addUser is user.py function
             if (len(msg) == 0): # empty string means new record added successfully
                 session["username"] = username
-                return redirect(url_for("profile"))
+                return redirect(url_for("index"))
             return redirect(url_for("signup", msg=msg))
     except Exception as e:
         print(e)

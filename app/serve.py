@@ -17,6 +17,8 @@ app.secret_key = "Legally Distinct"
 
 @app.route("/")
 def index():
+    if "username" not in session:
+        return redirect(url_for("login"))
     return render_template("home.html")
 
 @app.route("/faq")

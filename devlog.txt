@@ -2,9 +2,17 @@ fengR -- 2026-12-15 15:35
 Created all files and initialized database
 
 =============================================================
-NabilaR111 -- 2026-12-16 12:30
-
-
-=============================================================
 ajaami -- 2026 - 12 - 16 14:12
 Added starter html code (pulled from prior work for ease)
+
+=============================================================
+NabilaR -- 2026-12-16 18:50
+- Stay at home go brrrrr
+- Made a base.html file for a bar on the top of every screen, every html file will extend base.html
+- Style sheet to style the bar, edited signup.html to include the bar
+- created home.html and faq.html
+- added paths to serve.py
+- password hashed
+- login achieved YIPPIE
+- apis played with
+=============================================================

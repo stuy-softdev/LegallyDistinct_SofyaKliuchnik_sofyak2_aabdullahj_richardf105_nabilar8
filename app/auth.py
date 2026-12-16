@@ -1,6 +1,6 @@
 import sqlite3   #enable control of an sqlite database
 import csv       #facilitate CSV I/O
-import user 
+import user
 
 import user
 
@@ -30,6 +30,10 @@ def signup():
     if direction: return redirect(url_for(direction))
     error = request.args.get("msg", "")
     return render_template('signup.html', page="signup", error=error)
+
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
 
 def auth():
     page = "login"

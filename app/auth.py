@@ -1,1 +1,56 @@
+import sqlite3   #enable control of an sqlite database
+import csv       #facilitate CSV I/O
+import user 
 
+import user
+
+"""
+helper for redirecting based on user's logged-in status
+index, login/signup: if logged-in, tells to redirect to profile
+profile, story: if NOT logged-in, tells to redirect to index
+
+called as "if checkSession(True/False): return redirect(url_for(checkSession(True/False)))"
+"""
+def checkSession(restricted: bool): # restricted = True, if page is restricted to logged-in users only
+    loggedin = 'username' in session
+    if restricted and not loggedin: return 'index'
+    #print("you're signed in"+str(restricted))
+    if not restricted and loggedin: return 'profile'
+    else: return None
+
+def login():
+    direction = checkSession(False)
+    if direction: return redirect(url_for(direction))
+    error = request.args.get("msg", "")
+    print(error)
+    return render_template('signup.html', page="login", error=error)
+
+def signup():
+    direction = checkSession(False)
+    if direction: return redirect(url_for(direction))
+    error = request.args.get("msg", "")
+    return render_template('signup.html', page="signup", error=error)
+
+def auth():
+    page = "login"
+    greet = "you timed out"
+    try:
+        username = request.form['username'].lower()
+        password = request.form['password'] # case-specific
+        page = request.form['page']
+        if page == "login":
+            msg = user.checkUserLogin(username, password)
+            if (len(msg) == 0): # empty string means user matched in db
+                session["username"] = username
+                return redirect(url_for("profile"))
+            return redirect(url_for("login", msg=msg))
+        elif page == "signup":
+            msg = user.addUser(username, password) # user.addUser is user.py function
+            if (len(msg) == 0): # empty string means new record added successfully
+                session["username"] = username
+                return redirect(url_for("profile"))
+            return redirect(url_for("signup", msg=msg))
+    except Exception as e:
+        print(e)
+    print(f"returning to root, {page}")
+    return redirect(url_for(page, msg="Error. Enter a valid username or password"))

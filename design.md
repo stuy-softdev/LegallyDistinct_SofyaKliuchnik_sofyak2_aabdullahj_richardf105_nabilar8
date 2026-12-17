@@ -1,9 +1,9 @@
 # Project 1: ArRESTed Development  
-TPNG: Legally Distinct  
-PM: Sofya Kliuchnik  
-Devos: Nabila Rahman, Aabdullah Jaami, Richard Feng  
-Formula 0  
-TARGET SHIP DATE: 2026-12-23  
+## TPNG: Legally Distinct  
+## PM: Sofya Kliuchnik  
+## Devos: Nabila Rahman, Aabdullah Jaami, Richard Feng  
+## Formula 0  
+## TARGET SHIP DATE: 2026-12-23  
 
 | Name      | Email                       | Primary Role      | Secondary Role |
 |-----------|-----------------------------|-------------------|----------------|

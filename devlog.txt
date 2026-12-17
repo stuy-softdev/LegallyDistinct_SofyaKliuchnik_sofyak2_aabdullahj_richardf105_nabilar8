@@ -6,6 +6,11 @@ ajaami -- 2026 - 12 - 16 14:12
 Added starter html code (pulled from prior work for ease)
 
 =============================================================
+fengR -- 2026-12-16 14:25
+Wrote in starter code for user authentication and methods
+Aligned parameters with current database structure
+Added base code for serve.py
+=============================================================
 NabilaR -- 2026-12-16 18:50
 - Stay at home go brrrrr
 - Made a base.html file for a bar on the top of every screen, every html file will extend base.html

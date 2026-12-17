@@ -8,6 +8,7 @@ c = db.cursor()               #facilitate db ops -- you will use cursor to trigg
 c.execute("CREATE TABLE IF NOT EXISTS users (user_id TEXT PRIMARY KEY, password_hash TEXT, money INTEGER, season_year INTEGER, next_round INTEGER);") 
 c.execute("CREATE TABLE IF NOT EXISTS cars (car_id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT, engine_level INTEGER, aero_level INTEGER, chassis_level INTEGER, reliability_level INTEGER, pitcrew_level INTEGER, FOREIGN KEY(user_id) REFERENCES users(user_id));")
 c.execute("CREATE TABLE IF NOT EXISTS results (result_id INTEGER PRIMARY KEY AUTOINCREMENT, user_id, season_year INTEGER, round INTEGER, finish_position INTEGER, total_time INTEGER, prize_money INTEGER, FOREIGN KEY(user_id) REFERENCES users(user_id));")
+c.execute("CREATE TABLE IF NOT EXISTS api_cache (driver_number INTEGER, speed INTEGER, lap_duration INTEGER);")
 
 db.commit() 
 db.close() 

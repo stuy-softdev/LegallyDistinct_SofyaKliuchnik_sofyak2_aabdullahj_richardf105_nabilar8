@@ -108,19 +108,19 @@ flowchart TD
 
 # HTML Templates:  
 
-# index.html - 
+# index.html  
 forward-facing landing page. (IF logged in, serve.py redirects to profile.html)  
 - Description about app’s purpose  
 - Button to signup.html
 
-# signup.html - 
+# signup.html  
 user login/signup page. (IF logged in, serve.py redirects to profile.html)  
 - when user first renders signup.html, shows form to login but provides link to “sign up”  
   - In login.html: “Don't have an account yet? <a href="/signup">Sign up</a>”  
 - Link redirects to signup.html, shows form to sign up  
 - redirects to profile.html if login/signup information is applicable according to user.py  
 
-# profile.html - 
+# profile.html  
 landing page for logged-in users (IF NOT logged in, serve.py redirects to index.html)  
 - Displays the user’s current stats, including:  
   - How much money they have  
@@ -130,7 +130,7 @@ landing page for logged-in users (IF NOT logged in, serve.py redirects to index.
 - Includes a “start game button” that redirects to game.html  
 - Includes a “buy upgrades” button that redirects to shop.html
 
-# shop.html - 
+# shop.html  
 page where you can buy new items (IF NOT logged in, serve.py redirects to index.html)  
 - Displays item lists sorted by category, including:  
   - Vehicles  
@@ -139,7 +139,7 @@ page where you can buy new items (IF NOT logged in, serve.py redirects to index.
 - When an item is bought it will deduct the pricetag amount from the user’s money amount, unless the user does not have enough money  
 - If the user cannot afford an item but attempts to buy it, an error message will pop up
 
-# game.html - 
+# game.html  
 page to play the game (IF NOT logged in, serve.py redirects to index.html)  
 - The user will compete against several other fake users  
 - The user will need to make strategic decisions about customization to win  

@@ -1,7 +1,4 @@
-import urllib.request
-import json
 
-BASE = "https://api.openf1.org/v1/"
 
 def get(endpoint, query):
     url = BASE + endpoint + "?" + query

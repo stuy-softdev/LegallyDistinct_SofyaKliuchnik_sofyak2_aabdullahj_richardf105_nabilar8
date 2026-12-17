@@ -55,7 +55,7 @@ def auth():
     page = "login"
     greet = "you timed out"
     try:
-        username = request.form['username']
+        username = request.form['username'].lower()
         password = request.form['password'] # case-specific
         page = request.form['page']
         if page == "login":
@@ -65,13 +65,11 @@ def auth():
                 return redirect(url_for("index"))
             return redirect(url_for("login", msg=msg))
         elif page == "signup":
-            if(len(session["username"]) > 3 and len(session["password"]) > 5):
+            if(len(username) > 3 and len(password) > 5):
                 msg = user.addUser(username, password) # user.addUser is user.py function
-                if (len(msg) == 0): # empty string means new record added successfully
-                    session["username"] = username
-                    return redirect(url_for("index"))
-            elif(not (len(session["username"]) > 3 and len(session["password"]) > 5)):
-                return "The username or password inputted is too short! Please ammend."
+            if (len(msg) == 0): # empty string means new record added successfully
+                session["username"] = username
+                return redirect(url_for("index"))
             return redirect(url_for("signup", msg=msg))
     except Exception as e:
         print(e)

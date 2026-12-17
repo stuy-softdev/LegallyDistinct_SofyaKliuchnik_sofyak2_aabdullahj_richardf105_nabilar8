@@ -25,6 +25,7 @@ Why this project matters:
 This project is an entertaining and interactive way for users to learn more about F1 racing.  
 
 Minimum Viable Product (MVP) Scope  
+
 Core Features:  
 Features that must be completed:  
 - Creating/Logging in/Having an account  
@@ -35,15 +36,18 @@ Features that must be completed:
 - Ability to race more than once  
 - Change race results depending on randomized weather/track  
 - Ability to compare race results  
+
 Stretch Features:  
 - Reputation System: the higher your reputation, the more money the user will earn after a race, with or without winning. Reputation increases more with the higher win streak you get.  
 - Skipping races: displays the race conditions/track before the race begins. Gives the user the option to skip the race. If the user skips the race, reputation takes a hit but the win streak is maintained.  
 - Aesthetic customization: change the way the car looks based on user choices and car kit  
 - Randomly Occurring Events (like freak accidents)  
-- Racers interacting with other racers (if a racer gets into a freak accident, racers behind them can crash into them)  
+- Racers interacting with other racers (if a racer gets into a freak accident, racers behind them can crash into them)
+
 Explicit Non-Goals:  
 - Repetitiveness  
-- Lack of thrills  
+- Lack of thrills
+
 Intentionally Excluded Features:  
 - Manually driving the car  
 - Intentionally sabotaging other drivers

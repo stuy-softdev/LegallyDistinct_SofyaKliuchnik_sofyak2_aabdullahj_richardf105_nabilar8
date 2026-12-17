@@ -93,6 +93,12 @@ def checkUserLogin(handle: str, password: str):
 # print(checkUserLogin("smo70", "password")) # -> True
 # print(checkUserLogin("newUser", "user's password")) # -> False
 
+def get_money(identifier: str):
+    db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
+    c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
+    wealth = c.execute("SELECT money FROM users WHERE user_id = ?;", (identifier,)).fetchone()
+    return wealth
+
 """
 FOR TESTING PURPOSES ONLY
 allows devo to see the first ten records in the user table via CLI

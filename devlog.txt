@@ -10,6 +10,7 @@ fengR -- 2026-12-16 14:25
 Wrote in starter code for user authentication and methods
 Aligned parameters with current database structure
 Added base code for serve.py
+
 =============================================================
 NabilaR -- 2026-12-16 18:50
 - Stay at home go brrrrr
@@ -20,8 +21,10 @@ NabilaR -- 2026-12-16 18:50
 - password hashed
 - login achieved YIPPIE
 - apis played with
+
 =============================================================
 fengR -- 2026-12-16 23:48
 Reformatted design.pdf to fit in design.md
 Updated both design.pdf and design.md with more accurate information
+
 =============================================================

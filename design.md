@@ -107,14 +107,17 @@ flowchart TD
 ```
 
 HTML Templates:  
+
 index.html - forward-facing landing page. (IF logged in, serve.py redirects to profile.html)  
 - Description about app’s purpose  
-- Button to signup.html  
+- Button to signup.html
+
 signup.html - user login/signup page. (IF logged in, serve.py redirects to profile.html)  
 - when user first renders signup.html, shows form to login but provides link to “sign up”  
   - In login.html: “Don't have an account yet? <a href="/signup">Sign up</a>”  
 - Link redirects to signup.html, shows form to sign up  
 - redirects to profile.html if login/signup information is applicable according to user.py  
+
 profile.html - landing page for logged-in users (IF NOT logged in, serve.py redirects to index.html)  
 - Displays the user’s current stats, including:  
   - How much money they have  
@@ -122,14 +125,16 @@ profile.html - landing page for logged-in users (IF NOT logged in, serve.py redi
   - Modifications they can apply  
   - Wins and Losses  
 - Includes a “start game button” that redirects to game.html  
-- Includes a “buy upgrades” button that redirects to shop.html  
+- Includes a “buy upgrades” button that redirects to shop.html
+
 shop.html - page where you can buy new items (IF NOT logged in, serve.py redirects to index.html)  
 - Displays item lists sorted by category, including:  
   - Vehicles  
   - Modifications  
 - Each item will have a pricetag  
 - When an item is bought it will deduct the pricetag amount from the user’s money amount, unless the user does not have enough money  
-- If the user cannot afford an item but attempts to buy it, an error message will pop up  
+- If the user cannot afford an item but attempts to buy it, an error message will pop up
+
 game.html - page to play the game (IF NOT logged in, serve.py redirects to index.html)  
 - The user will compete against several other fake users  
 - The user will need to make strategic decisions about customization to win  
@@ -199,19 +204,24 @@ APIs we will use:
 | Free Sound API (https://freesound.org/docs/api/) | Sound effects      |
 
 Testing Methodology:  
+
 General:  
 - Confirm that login/logout/signup works with multiple dummy accounts  
 - Confirm that user data is being saved in the database and can be recalled  
 - Confirm that writing code-breaking usernames/passwords (ex: sqlite commands) does not break code  
-- Make sure all databases get initiated correctly  
+- Make sure all databases get initiated correctly
+
 APIs:  
 - Make sure all APIs can be pulled from (by pulling from the APIs)  
-- Confirm that API databases save API information (by SELECTing from the APIs)  
+- Confirm that API databases save API information (by SELECTing from the APIs)
+
 Simulation:  
 - Print the results of several races with a variation of vehicles participating to ensure that race results are legitimate.    
-- Run through the same race multiple times with different upgrades on the user vehicle to ensure that upgrades affect car performance  
+- Run through the same race multiple times with different upgrades on the user vehicle to ensure that upgrades affect car performance
+
 JavaScript:  
-- Visually ascertain that races, the shop, and other visuals are all visible.  
+- Visually ascertain that races, the shop, and other visuals are all visible.
+
 Game Logic:  
 - Ensure that purchasing upgrades takes money and adds upgrades (by making sure such changes are saved in the appropriate database)  
 - Ensure that winning the race wins the user money  

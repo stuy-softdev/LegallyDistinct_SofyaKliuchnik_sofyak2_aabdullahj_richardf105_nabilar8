@@ -28,3 +28,7 @@ Reformatted design.pdf to fit in design.md
 Updated both design.pdf and design.md with more accurate information
 
 =============================================================
+fengR -- 2026-12-17 15:35
+Added display methods in user.py
+
+=============================================================

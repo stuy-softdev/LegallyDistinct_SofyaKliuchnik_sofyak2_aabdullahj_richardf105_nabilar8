@@ -105,6 +105,12 @@ def get_season_year(identifier: str):
     year = c.execute("SELECT season_year FROM users WHERE user_id = ?;", (identifier,)).fetchone()
     return year
 
+def get_car(identifier: str):
+    db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
+    c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
+    car = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchone()
+    return car
+
 """
 FOR TESTING PURPOSES ONLY
 allows devo to see the first ten records in the user table via CLI

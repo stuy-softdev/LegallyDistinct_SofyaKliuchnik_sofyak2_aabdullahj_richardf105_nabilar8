@@ -1,5 +1,30 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Welcome,  Racer</h1>
-  <p> Your cars:</p>
+  {# shortcut: owned car is hardcoded; switch to backend data once the db stores car models #}
+  {% set owned = ["ferrari"] %}
+  {% set cars = [
+    ("alpine", "Alpine"), ("astonmarton", "Aston Martin"), ("audi", "Audi"),
+    ("cadillac", "Cadillac"), ("ferrari", "Ferrari"), ("haas", "Haas"),
+    ("mclaren", "McLaren"), ("mercedes", "Mercedes"), ("racingbull", "Racing Bulls"),
+    ("redbull", "Red Bull"), ("william", "Williams"),
+  ] %}
+
+  <h1>Welcome, Racer</h1>
+
+  <h2>Your Cars</h2>
+  {% for file, name in cars if file in owned %}
+  <figure>
+    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" width="600">
+    <figcaption>{{ name }}</figcaption>
+  </figure>
+  {% endfor %}
+
+  <h2>Showroom</h2>
+  <p>Cars you haven't bought yet.</p>
+  {% for file, name in cars if file not in owned %}
+  <figure>
+    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" width="400">
+    <figcaption>{{ name }} &mdash; not owned</figcaption>
+  </figure>
+  {% endfor %}
 {% endblock %}

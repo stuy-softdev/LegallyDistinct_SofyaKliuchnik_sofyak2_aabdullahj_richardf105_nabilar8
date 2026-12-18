@@ -28,3 +28,12 @@ Reformatted design.pdf to fit in design.md
 Updated both design.pdf and design.md with more accurate information
 
 =============================================================
+fengR -- 2026-12-17 15:35
+Added display methods in user.py
+
+=============================================================
+sofyaK -- 2026-12-18 6:06
+- Added README.md Launch Codes and Installation Guide
+- Added .gitignore
+- Added custom error message for invalid username/password lengths
+- Added weather API key

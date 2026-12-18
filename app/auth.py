@@ -67,6 +67,8 @@ def auth():
         elif page == "signup":
             if(len(username) > 3 and len(password) > 5):
                 msg = user.addUser(username, password) # user.addUser is user.py function
+            else:
+                msg = "Login failed! Username and/or password are too short."
             if (len(msg) == 0): # empty string means new record added successfully
                 session["username"] = username
                 return redirect(url_for("index"))

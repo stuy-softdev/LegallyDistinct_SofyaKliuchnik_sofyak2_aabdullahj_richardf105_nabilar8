@@ -66,17 +66,101 @@ def get_races(year):
     return races
 
 """
+THE FOLLOWING ARE ALL HELPER FUNCTIONS OF get_circuit
+"""
+
+"""
+returns how many laps the race was (the highest lap number anyone did)
+"""
+def count_laps(laps):
+    total = 0
+    for lap in laps:
+        if lap["lap_number"] is not None and lap["lap_number"] > total:
+            total = lap["lap_number"]
+    return total
+
+"""
+returns how long a normal lap takes, skipping laps with no time, lap 1, lap after a pit stop, slower laps that were probably behind a safety car
+"""
+def typical_lap_time(laps):
+    times = []
+    for lap in laps:
+        if lap["lap_duration"] is not None and lap["lap_number"] > 1 and not lap["is_pit_out_lap"]:
+            times.append(lap["lap_duration"])
+    if len(times) == 0:
+        return 90.0
+
+    fastest = min(times)
+    clean_times = []
+    for t in times:
+        if t < fastest * 1.07:
+            clean_times.append(t)
+    return round(median(clean_times), 3)
+
+"""
+Returns how many seconds a normal pit stop costs
+"""
+def typical_pit_loss(pits):
+    pit_times = []
+    for p in pits:
+        if p["lane_duration"] is not None and p["lane_duration"] < 60:
+            pit_times.append(p["lane_duration"])
+    if len(pit_times) == 0:
+        return 22.0
+    return round(median(pit_times), 2)
+
+"""
+returns how many laps each tyre usually lasts, like {"MEDIUM": 22.0, "HARD": 31.5}
+"""
+
+def tyre_life(stints):
+    lengths = {}
+    for s in stints:
+        if s["compound"] is not None and s["lap_start"] is not None and s["lap_end"] is not None:
+            tyre = s["compound"]
+            if tyre not in lengths:
+                lengths[tyre] = []
+            lengths[tyre].append(s["lap_end"] - s["lap_start"] + 1)
+    averages = {}
+    for tyre in lengths:
+        averages[tyre] = round(sum(lengths[tyre]) / len(lengths[tyre]), 1)
+    return averages
+
+"""
+returns the fraction of weather readings that had rain (0 = never, 1 = always)
+"""
+
+def rain_chance(weather):
+    if len(weather) == 0:
+        return 0
+    rainy = 0
+    for w in weather:
+        if w["rainfall"]:
+            rainy = rainy + 1
+    return round(rainy / len(weather), 2)
+
+"""
 Nabila's way of taking all the crazy race data and trunkating it into smth sim.py can use
 returns dict: {"circuit", "laps", "base_lap", "pit_loss", "stint_laps", "rain_chance", "track_temp"}
 MAY EXPAND
 """
 
-def get_circuit():
+def get_circuit(session_key):
     session = get(f"sessions?session_key={session_key}")[0]
     laps = get(f"laps?session_key={session_key}")
     pits = get(f"pit?session_key={session_key}")
     stints = get(f"stints?session_key={session_key}")
     weather = get(f"weather?session_key={session_key}")
+
+    profile = {}
+    profile["session_key"] = session_key
+    profile["circuit"] = session["circuit_short_name"]
+    profile["laps"] = count_laps(laps)
+    profile["base_lap"] = typical_lap_time(laps)
+    profile["pit_loss"] = typical_pit_loss(pits)
+    profile["stint_laps"] = tyre_life(stints)
+    profile["rain_chance"] = rain_chance(weather)
+    return profile
 
 """
 gets the shape of the track (for drawing it on a canvas AABDULLAH LOOK HERE)
@@ -84,7 +168,7 @@ by tracking a driver's location
 
 returns list: [[x,y], [x,y]...] a few hundred points. BTW openf1.py provides x, y, and z coordinates, but we're only using x, y
 """
-def get_shape_of_track():
+def get_shape_of_track(session_key, lap_number=10):
     drivers = get(f"drivers?session_key={session_key}") #first driver in the race
     driver = drivers[0]["driver_number"]
     #find out when the driver started this lap and the next lap
@@ -103,7 +187,7 @@ def get_shape_of_track():
     start = start[:19]
     end = end[:19]
 
-    # Get every position recorded between those two times
+    #het every position recorded between those two times
     points = get(f"location?session_key={session_key}&driver_number={driver}&date>{start}&date<{end}")
     track = []
     for p in points:

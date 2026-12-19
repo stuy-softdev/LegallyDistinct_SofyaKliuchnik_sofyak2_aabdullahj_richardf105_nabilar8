@@ -38,18 +38,10 @@ def logout():
     return redirect(url_for("login"))
 
 """
-login: checks handle and password exist in system
-
-returns error msg or empty string
+auth: login and signup form submissions (and post to /auth)
+on success: stores username in session, redirects to index
+on failure: redirects  back to login/signup with an error message
 """
-def checkUserLogin(handle: str, password: str):
-    result = checkHandle(handle)
-    if result and check_password_hash(result[1], password):
-        return "" # no error msg, username/password matched
-    elif result:
-        return "Your password did not match the username in use. Please try again"
-    else:
-        return "The username inputted does not exist in our database. Please try another or sign up."
 
 def auth():
     page = "login"
@@ -59,7 +51,7 @@ def auth():
         password = request.form['password'] # case-specific
         page = request.form['page']
         if page == "login":
-            msg = checkUserLogin(username, password)
+            msg = user.checkUserLogin(username, password)
             if (len(msg) == 0): # empty string means user matched in db
                 session["username"] = username
                 return redirect(url_for("index"))

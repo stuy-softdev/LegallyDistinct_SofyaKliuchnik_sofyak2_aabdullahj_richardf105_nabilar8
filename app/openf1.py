@@ -16,7 +16,7 @@ returns list: a list of dictionaries
 def get(query):
     url = BASE + query
     db = sqlite3.connect(DB_FILE)
-    c = db.cursor
+    c = db.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS api_cache (url TEXT PRIMARY KEY, body TEXT)")
     # Check if we already saved this url
     c.execute("SELECT body FROM api_cache WHERE url = ?", (url,))
@@ -37,7 +37,7 @@ def get(query):
     db.close()
     return json.loads(body)
 
-    }
+
 """
 Returns the middle number of a list (less thrown off by weird outliers than an average)
 used for pit stops and base laps
@@ -202,7 +202,7 @@ if __name__ == "__main__":
     response = urllib.request.urlopen(url)   # visit the URL
     data = json.loads(response.read())       # turn the text into Python stuff
     #now the data is just a normal python list
-    print(len(data)
+    print(len(data))
     print(data[0])
     print(data[0]["circuit_short_name"])
     #note to self, write some test code

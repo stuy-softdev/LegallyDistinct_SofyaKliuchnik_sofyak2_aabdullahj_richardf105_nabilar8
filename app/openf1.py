@@ -99,6 +99,18 @@ def get_shape_of_track():
     if start is None or end is None:
         return []
 
+    #cut off the timezone part ("+00:00") because a "+" breaks the url
+    start = start[:19]
+    end = end[:19]
+
+    # Get every position recorded between those two times
+    points = get(f"location?session_key={session_key}&driver_number={driver}&date>{start}&date<{end}")
+    track = []
+    for p in points:
+        track.append([p["x"], p["y"]])
+    return track
+
+
 
 if __name__ == "__main__":
     #test code here
@@ -109,3 +121,4 @@ if __name__ == "__main__":
     print(len(data)
     print(data[0])
     print(data[0]["circuit_short_name"])
+    #note to self, write some test code

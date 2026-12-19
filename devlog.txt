@@ -37,3 +37,9 @@ sofyaK -- 2026-12-18 6:06
 - Added .gitignore
 - Added custom error message for invalid username/password lengths
 - Added weather API key
+=============================================================
+NabilaR -- 2026-12-19 11:20
+- fixed a bug w/ the same function written in user.py and auth.py
+- openf1.py is basically finished for now
+  - added function get_shape_of_track that track's a driver's movement to create a sketch of the trach
+  - helper functions for sim.py

@@ -37,6 +37,20 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
+"""
+login: checks handle and password exist in system
+
+returns error msg or empty string
+"""
+def checkUserLogin(handle: str, password: str):
+    result = checkHandle(handle)
+    if result and check_password_hash(result[1], password):
+        return "" # no error msg, username/password matched
+    elif result:
+        return "Your password did not match the username in use. Please try again"
+    else:
+        return "The username inputted does not exist in our database. Please try another or sign up."
+
 def auth():
     page = "login"
     greet = "you timed out"
@@ -45,13 +59,14 @@ def auth():
         password = request.form['password'] # case-specific
         page = request.form['page']
         if page == "login":
-            msg = user.checkUserLogin(username, password)
+            msg = checkUserLogin(username, password)
             if (len(msg) == 0): # empty string means user matched in db
                 session["username"] = username
                 return redirect(url_for("index"))
             return redirect(url_for("login", msg=msg))
         elif page == "signup":
-            msg = user.addUser(username, password) # user.addUser is user.py function
+            if(len(username) > 3 and len(password) > 5):
+                msg = user.addUser(username, password) # user.addUser is user.py function
             if (len(msg) == 0): # empty string means new record added successfully
                 session["username"] = username
                 return redirect(url_for("index"))

@@ -31,8 +31,10 @@ def get(query):
     try:
         response = urllib.request.urlopen(url)
         body = response.read().decode()
-
-    #openf1 says 404 when nothing matches, like a race with no safety car
+    except urllib.error.HTTPError as e:
+        db.close()
+        if e.code == 404:       #openf1 says 404 when nothing matches, like a race with no safety car
+            return []
     #save
     c.execute("INSERT INTO openf1_cache (url, body) VALUES (?, ?)", (url, body))
     db.commit()

@@ -50,3 +50,8 @@ Added upgrade methods to game.py
 
 
 =============================================================
+ajaami -- 2026-12-21 12:59 
+- overhauled UI, moved things around
+- made dropdown menus + show and hide pswd using js
+- made the login screen look better
+- didn't work on game frontend bc no backend 

@@ -4,4 +4,3 @@ import user, db
 
 DB_FILE="website.db"
 
-earnMoney(username, finish_position);

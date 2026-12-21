@@ -30,6 +30,14 @@
   <figure class="car">
     <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" loading="lazy">
     <figcaption>{{ name }} <span class="muted">&mdash; not owned</span></figcaption>
+    {# prices and /buy come from the backend; the button stays disabled until they exist #}
+    <form class="buy" method="POST" action="/buy">
+      <input type="hidden" name="car" value="{{ file }}">
+      <span class="price">
+        {% if prices is defined %}{{ "{:,}".format(prices[file]) }}{% else %}<span class="placeholder">[PRICE]</span>{% endif %} coins
+      </span>
+      <button type="submit" {% if prices is not defined or money is not defined %}disabled{% endif %}>Buy</button>
+    </form>
   </figure>
   {% endfor %}
   </div>

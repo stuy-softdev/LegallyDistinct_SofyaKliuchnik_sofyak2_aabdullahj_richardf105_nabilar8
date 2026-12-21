@@ -16,6 +16,8 @@
       <nav id="site-nav">
         <a href="{{ url_for('index') }}" {% if here == 'index' %}class="current" aria-current="page"{% endif %}>Home</a>
         {% if session.get('username') %}
+        
+        <a href="/game" {% if request.path == '/game' %}class="current" aria-current="page"{% endif %}>Race</a>
         <a href="{{ url_for('profile') }}" {% if here == 'profile' %}class="current" aria-current="page"{% endif %}>{{ session['username'] }}</a>
         {% else %}
         <a href="{{ url_for('login') }}" {% if here in ('login', 'signup') %}class="current" aria-current="page"{% endif %}>Log In</a>
@@ -23,6 +25,8 @@
         <a href="{{ url_for('faq') }}" {% if here == 'faq' %}class="current" aria-current="page"{% endif %}>FAQ</a>
         {% if session.get('username') %}
         <a href="{{ url_for('logout') }}">Log Out</a>
+        
+        <span class="coins">{{ "{:,}".format(money) if money is defined else "&mdash;"|safe }} coins</span>
         {% endif %}
       </nav>
     </header>

@@ -48,6 +48,15 @@ def profile():
         return redirect(url_for(direction))
     return f"Hello {session['username']}!"
 
+@app.route("/game")
+def race():  
+    direction = auth.checkSession(True)
+    if direction:
+        return redirect(url_for(direction))
+    session_key = openf1.get_races(2024)[0]["session_key"]  # first race of 2024 for now
+    track = openf1.get_shape_of_track(session_key)
+    return render_template("game.html", track=track)
+
 if __name__ == "__main__":
     app.debug = True
     app.run()

@@ -241,6 +241,47 @@ details p {
 }
 
 
+/* ---- race page (game.html) ---- */
+.placeholder {
+    color: #8a5a5a;
+}
+
+#track {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #15151e;
+    border: 1px solid #e3b9b9;
+}
+
+/* ---- coins in the top bar + Buy in the showroom ---- */
+.coins {
+    color: white;
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 1px solid #555;
+    font-variant-numeric: tabular-nums;
+}
+
+.buy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.buy button {
+    padding: 4px 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+}
+
+.buy button:disabled {
+    background-color: #f4b6b6;
+    color: #3a0d0d;
+    cursor: default;
+}
+
 /*  this for small screens */
 @media (max-width: 640px) {
     body {
@@ -267,9 +308,14 @@ details p {
         display: block;
     }
 
-    nav a {
+    nav a,
+    .coins {
         display: block;
         margin: 0;
         padding: 8px 0;
+    }
+
+    .coins {
+        border-left: none;
     }
 }

@@ -10,7 +10,7 @@
   {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 
   <form action="{{ url_for('authenticate') }}" method="POST" class="auth-form">
-    {# minlength mirrors the checks in auth.py (username > 3, password > 5) #}
+    
     <label for="username">Username</label>
     <input type="text" id="username" name="username" autocomplete="username" required
            {% if page == "signup" %}minlength="4"{% endif %} autofocus>

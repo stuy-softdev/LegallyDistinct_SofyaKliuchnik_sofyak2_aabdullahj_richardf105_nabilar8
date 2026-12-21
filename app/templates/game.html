@@ -1,5 +1,86 @@
-<div class = "cars" aria-hidden = "true">
-    <img class = "ferrari1"  src = "{{ url_for('static', filename = 'images/ferrari.avif'')}}"  alt = "">
-    <img class = "alpine"  src = "{{ url_for('static', filename = 'images/alpine.avif'')}}"  alt = "">
-    <img class = "haas"  src = "{{ url_for('static', filename = 'images/haas.avif'')}}"  alt = "">
-</div>
+{% extends "base.html" %}
+{% block title %}Race | Formula 0{% endblock %}
+{% block content %}
+  {# Empty shell: no route renders this yet and sim.py is empty. Bracketed text = placeholders to fill in. #}
+  {# shortcut: same hardcoded list/owned car as home.html; swap for backend data later #}
+  {% set owned = "ferrari" %}
+  {% set cars = [
+    ("alpine", "Alpine"), ("astonmarton", "Aston Martin"), ("audi", "Audi"),
+    ("cadillac", "Cadillac"), ("ferrari", "Ferrari"), ("haas", "Haas"),
+    ("mclaren", "McLaren"), ("mercedes", "Mercedes"), ("racingbull", "Racing Bulls"),
+    ("redbull", "Red Bull"), ("william", "Williams"),
+  ] %}
+
+  <h1>Round <span class="placeholder">[ROUND]</span> &mdash; <span class="placeholder">[CIRCUIT]</span></h1>
+
+  <dl class="race-info">
+    <div><dt>Date</dt><dd class="placeholder">[DATE]</dd></div>
+    <div><dt>Laps</dt><dd class="placeholder">[LAPS]</dd></div>
+    <div><dt>Base lap</dt><dd class="placeholder">[BASE LAP]</dd></div>
+    <div><dt>Pit loss</dt><dd class="placeholder">[PIT LOSS]</dd></div>
+    <div><dt>Rain chance</dt><dd class="placeholder">[RAIN %]</dd></div>
+    <div><dt>Lap</dt><dd><span class="placeholder">[CURRENT]</span> / <span class="placeholder">[LAPS]</span></dd></div>
+  </dl>
+
+  <div class="race-layout">
+    <section class="track-panel">
+      <h2>Track</h2>
+      <canvas id="track" width="800" height="500"></canvas>
+      <p class="placeholder">[TRACK MAP NOTE]</p>
+    </section>
+
+    <section class="timing">
+      <h2>Timing</h2>
+      <table class="timing-tower">
+        <thead>
+          <tr><th>Pos</th><th>Team</th><th>Gap</th><th>Tyre</th></tr>
+        </thead>
+        <tbody>
+          {% for file, name in cars %}
+          <tr {% if file == owned %}class="you"{% endif %}>
+            <td>&ndash;</td>
+            <td class="team">
+              <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="">
+              {{ name }}
+            </td>
+            <td>&ndash;</td>
+            <td>&ndash;</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="strategy">
+    <h2>Strategy</h2>
+    <form>
+      <fieldset disabled>
+        <legend>Start tyre</legend>
+        <label><input type="radio" name="start_tyre" value="SOFT"> <span class="tyre soft">S</span> Soft</label>
+        <label><input type="radio" name="start_tyre" value="MEDIUM"> <span class="tyre medium">M</span> Medium</label>
+        <label><input type="radio" name="start_tyre" value="HARD"> <span class="tyre hard">H</span> Hard</label>
+      </fieldset>
+
+      <fieldset disabled>
+        <legend>Pit stop</legend>
+        <label>Lap <input type="number" name="pit_lap" min="1"></label>
+        <label>Switch to
+          <select name="pit_tyre">
+            <option value="SOFT">Soft</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="HARD">Hard</option>
+          </select>
+        </label>
+        <p class="placeholder">[TYRE LIFE NOTE]</p>
+      </fieldset>
+
+      <button type="submit" disabled>Start race</button>
+    </form>
+  </section>
+
+  <section class="results">
+    <h2>Result</h2>
+    <p class="placeholder">[RESULT]</p>
+  </section>
+{% endblock %}

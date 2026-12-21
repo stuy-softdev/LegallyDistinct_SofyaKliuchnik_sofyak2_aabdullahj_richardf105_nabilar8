@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block title %}Garage | Formula 0{% endblock %}
 {% block content %}
   {# shortcut: owned car is hardcoded; switch to backend data once the db stores car models #}
   {% set owned = ["ferrari"] %}
@@ -9,22 +10,27 @@
     ("redbull", "Red Bull"), ("william", "Williams"),
   ] %}
 
-  <h1>Welcome, Racer</h1>
+  <h1>Garage</h1>
+  <p class="byline">Team owner: <strong>{{ session['username'] }}</strong></p>
 
   <h2>Your Cars</h2>
+  <div class="garage">
   {% for file, name in cars if file in owned %}
-  <figure>
-    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" width="600">
+  <figure class="car owned">
+    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}">
     <figcaption>{{ name }}</figcaption>
   </figure>
   {% endfor %}
+  </div>
 
   <h2>Showroom</h2>
   <p>Cars you haven't bought yet.</p>
+  <div class="showroom">
   {% for file, name in cars if file not in owned %}
-  <figure>
-    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" width="400">
-    <figcaption>{{ name }} &mdash; not owned</figcaption>
+  <figure class="car">
+    <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" loading="lazy">
+    <figcaption>{{ name }} <span class="muted">&mdash; not owned</span></figcaption>
   </figure>
   {% endfor %}
+  </div>
 {% endblock %}

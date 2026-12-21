@@ -1,48 +1,39 @@
 {% extends "base.html" %}
-{% block title %}{{ page|capitalize }}{% endblock %}
-{% block content %}
+{% block title %}{{ "Sign up" if page == "signup" else "Log in" }} | Formula 0{% endblock %}
+{% block head %}
 <style>body { background: linear-gradient(rgba(253, 232, 232, 0.7), rgba(253, 232, 232, 0.7)), url("{{ url_for('static', filename='images/circuit.webp') }}") center / cover fixed; }</style>
-<html>
-  <head>
-    <title>
-      {% if page == "Log in" %}
-      Log in
-      {% elif page == "Sign up" %}
-      Sign up
-      {% endif %}
-    </title>
-    <link rel="stylesheet" href="static/style.css">
-  </head>
-  <body>
+{% endblock %}
+{% block content %}
+<div id="inner">
+  <h1>{{ "Sign up" if page == "signup" else "Log in" }}</h1>
 
-    <div id = "inner">
-      <h1>
-        {% if page == "login" %}
-        Log in
-        {% elif page == "signup" %}
-        Sign up
-        {% endif %}
-      </h1>
+  {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
 
-      <form action="/auth" method="POST">
-        <label for="username">Username:</label><input type="text" name="username"><br>
-        <label for="password">Password:</label><input type="password" name="password"><br><br>
+  <form action="{{ url_for('authenticate') }}" method="POST" class="auth-form">
+    {# minlength mirrors the checks in auth.py (username > 3, password > 5) #}
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" autocomplete="username" required
+           {% if page == "signup" %}minlength="4"{% endif %} autofocus>
 
-        <p>
-          {% if page == "login" %}
-          Don't have an account yet? <a class="ignore" href="/signup">Sign up</a>
-          {% elif page == "signup" %}
-          Have an account already? <a class="ignore" href="/login">Log in</a>
-          {% endif %}
-        </p>
-
-        <input type="hidden" name="page" value={{page}}>
-        <input type="submit" name="Submit">
-      </form>
-
-      <p>{{error}}</p>
+    <label for="password">Password</label>
+    <div class="password-row">
+      <input type="password" id="password" name="password" required
+             autocomplete="{{ 'new-password' if page == 'signup' else 'current-password' }}"
+             {% if page == "signup" %}minlength="6"{% endif %}>
+      <button type="button" class="show-password" data-target="password" aria-pressed="false">Show</button>
     </div>
-  </body>
+    {% if page == "signup" %}<p class="hint">At least 4 characters for the username, 6 for the password.</p>{% endif %}
 
-</html>
+    <input type="hidden" name="page" value="{{ page }}">
+    <input type="submit" value="{{ 'Create account' if page == 'signup' else 'Log in' }}">
+  </form>
+
+  <p>
+    {% if page == "signup" %}
+    Have an account already? <a href="{{ url_for('login') }}">Log in</a>
+    {% else %}
+    Don't have an account yet? <a href="{{ url_for('signup') }}">Sign up</a>
+    {% endif %}
+  </p>
+</div>
 {% endblock %}

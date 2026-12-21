@@ -1,16 +1,7 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-	<title>{{ owner }}</title>
-	<link rel="stylesheet" href="/static/style.css">
-</head>
-
-<body>
-	<h1>{{ owner }}</h1>
-	<a href="/home">Home</a>
-	<p>{{err}}</p>
-	<br>
-</body>
-
-</html>
+{% extends "base.html" %}
+{% block title %}{{ owner }} | Formula 0{% endblock %}
+{% block content %}
+  <h1>{{ owner }}</h1>
+  {% if err %}<p class="form-error" role="alert">{{ err }}</p>{% endif %}
+  <p><a href="{{ url_for('index') }}">Back to garage</a></p>
+{% endblock %}

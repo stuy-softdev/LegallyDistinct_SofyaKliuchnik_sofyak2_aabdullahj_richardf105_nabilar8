@@ -1,6 +1,35 @@
 {% extends "base.html" %}
-{% block title %}FAQ{% endblock %}
+{% block title %}FAQ | Formula 0{% endblock %}
 {% block content %}
   <h1>FAQ</h1>
-  <p>How do I play?</p>
+
+  <details open>
+    <summary>What is Formula 0?</summary>
+    <p>A browser-based team principal sim. You're a team manager. You start with a slow car, plan each race's  pit and racing strategy, and spend your prize money upgrading the car until you can win consistently.</p>
+  </details>
+
+  <details>
+    <summary>How do I play?</summary>
+    <p>Make an account and log in. Before each race you see the circuit and the conditions, pick your strategy, and watch the race play out. After the race you get your result and prize money, which goes toward upgrades.</p>
+  </details>
+
+  <details>
+    <summary>What can I upgrade?</summary>
+    <p>Every car has five levels: engine, aero, chassis, reliability and pit crew. They all start at 1.</p>
+  </details>
+
+  <details>
+    <summary>Can I drive the car myself?</summary>
+    <p>No. Driving is left to the sim on purpose. You also can't sabotage other teams.</p>
+  </details>
+
+  <details>
+    <summary>Where does the race data come from?</summary>
+    <p>Car data from <a href="https://openf1.org/">OpenF1</a>, and weather from the <a href="https://api.weather.gov/">National Weather Service API</a>. Weather changes how fast the cars are.</p>
+  </details>
+
+  <details>
+    <summary>Is this affiliated with Formula 1?</summary>
+    <p>No. Formula 0 is a student project and is legally distinct.</p>
+  </details>
 {% endblock %}

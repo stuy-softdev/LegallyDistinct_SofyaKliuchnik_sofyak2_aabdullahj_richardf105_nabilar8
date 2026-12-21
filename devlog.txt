@@ -43,3 +43,10 @@ NabilaR -- 2026-12-19 11:20
 - openf1.py is basically finished for now
   - added function get_shape_of_track that track's a driver's movement to create a sketch of the trach
   - helper functions for sim.py
+
+=============================================================
+fengR -- 2026-12-21 12:00
+Added upgrade methods to game.py
+
+
+=============================================================

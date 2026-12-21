@@ -18,7 +18,7 @@ def get(query):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS api_cache (url TEXT PRIMARY KEY, body TEXT)")
-    # Check if we already saved this url
+    #check if we already saved this url
     c.execute("SELECT body FROM api_cache WHERE url = ?", (url,))
     result = c.fetchone()
     if result is not None:
@@ -28,14 +28,20 @@ def get(query):
     #(wait 2 seconds first so we stay under the limit of 30 requests per minute)
     time.sleep(2)
     print("fetching", url)
-    response = urllib.request.urlopen(url)
-    body = response.read().decode()
+    try:
+        response = urllib.request.urlopen(url)
+        body = response.read().decode()
 
+    #openf1 says 404 when nothing matches, like a race with no safety car
     #save
-    c.execute("INSERT INTO api_cache (url, body) VALUES (?, ?)", (url, body))
+    c.execute("INSERT INTO openf1_cache (url, body) VALUES (?, ?)", (url, body))
     db.commit()
     db.close()
     return json.loads(body)
+
+    # get test Cases (run x2, 2nd time shouldn't print "fetching" because it's saved in website.db):
+    print(len(get("sessions?year=2026&session_name=Race"))) # -> 25
+    print(get("sessions?year=1990")) # -> []
 
 
 """

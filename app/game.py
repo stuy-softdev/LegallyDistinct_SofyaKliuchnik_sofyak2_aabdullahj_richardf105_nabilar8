@@ -8,9 +8,34 @@ def earnMoney(username, place):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
-    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney + 140000000- 9000000 * place, username))
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney + 140000000 - 9000000 * place, username))
     
+def upgradeEngine(username):
+    level = c.execute("SELECT engine_level FROM cars WHERE user_id = ?", (username,)).fetchone()[0]
+    curmoney = c.execute("UPDATE cars SET engine_level = ? WHERE user_id = ?", (level + 1, username))
+    curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - 9000000, username))
 
+def upgradeAero(username):
+    level = c.execute("SELECT aero_level FROM cars WHERE user_id = ?", (username,)).fetchone()[0]
+    curmoney = c.execute("UPDATE cars SET aero_level = ? WHERE user_id = ?", (level + 1, username))
+    curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - 9000000, username))
 
+def upgradeChassis(username):
+    level = c.execute("SELECT chassis_level FROM cars WHERE user_id = ?", (username,)).fetchone()[0]
+    curmoney = c.execute("UPDATE cars SET chassis_level = ? WHERE user_id = ?", (level + 1, username))
+    curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - 9000000, username))
 
+def upgradeReliability(username):
+    level = c.execute("SELECT reliability_level FROM cars WHERE user_id = ?", (username,)).fetchone()[0]
+    curmoney = c.execute("UPDATE cars SET reliability_level = ? WHERE user_id = ?", (level + 1, username))
+    curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - 9000000, username))
 
+def upgradePitcrew(username):
+    level = c.execute("SELECT pitcrew_level FROM cars WHERE user_id = ?", (username,)).fetchone()[0]
+    curmoney = c.execute("UPDATE cars SET pitcrew_level = ? WHERE user_id = ?", (level + 1, username))
+    curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - 9000000, username))

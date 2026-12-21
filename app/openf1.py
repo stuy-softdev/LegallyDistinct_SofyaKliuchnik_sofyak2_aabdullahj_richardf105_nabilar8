@@ -41,9 +41,9 @@ def get(query):
     db.close()
     return json.loads(body)
 
-    # get test Cases (run x2, 2nd time shouldn't print "fetching" because it's saved in website.db):
-    print(len(get("sessions?year=2026&session_name=Race"))) # -> 25
-    print(get("sessions?year=1990")) # -> []
+    # # get test Cases (run x2, 2nd time shouldn't print "fetching" because it's saved in website.db):
+    # print(len(get("sessions?year=2026&session_name=Race"))) # -> 25
+    # print(get("sessions?year=1990")) # -> []
 
 
 """
@@ -64,7 +64,10 @@ returns a list
 def get_races(year):
     sessions = get(f"sessions?year={year}&session_name=Race")
     races = []
+    today = time.strftime("%Y-%m-%d")#so we skip races that got cancelled or didn't happen yet
     for s in sessions:
+        if s.get("is_cancelled") or s["date_start"][:10] >= today:
+            continue
         race = {}
         race["session_key"] = s["session_key"]
         race["circuit"] = s["circuit_short_name"]
@@ -72,6 +75,14 @@ def get_races(year):
         race["date"] = s["date_start"][:10]     #just the "2025-09-07" part
         races.append(race)
     return races
+
+    # get_races tests:
+    races = get_races(2026)
+    print(len(races)) # -> 23 (25 minus the 2 cancelled ones)
+    print(races[0]["circuit"]) # -> Melbourne
+    for r in races:
+        if r["circuit"] == "Sakhir" or r["circuit"] == "Jeddah":
+            print("IT DOENST WORK AHSAHSLAJELAJELJALEJ") # -> pls dont print this or else its cooked
 
 """
 THE FOLLOWING ARE ALL HELPER FUNCTIONS OF get_circuit

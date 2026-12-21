@@ -1,7 +1,9 @@
 import urllib.request
+import urllib.error
 import json
 import sqlite3
 import time
+from datetime import datetime, timedelta
 
 BASE = "https://api.openf1.org/v1/"
 DB_FILE = "website.db"
@@ -229,3 +231,6 @@ def get_shape_of_track(session_key, lap_number=10):
 
 if __name__ == "__main__":
     #test code here
+    track = get_shape_of_track(11436) # Abu Dhabi
+    print(len(track)) # -> a few hundred
+    print([0, 0] in track) # -> False

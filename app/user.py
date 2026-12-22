@@ -113,7 +113,7 @@ def get_car(identifier: str):
 
 def get_prices():
     prices = {"alpine": 1000000, "astonmarton": 1000000,
-            "audi": 1000000, "cadillac": 1000000,
+            "audi": 1000000, "ferrari": 1000000,
             "haas": 1000000, "mclaren": 1000000,
             "mercedes": 1000000, "racingbull": 1000000,
             "redbull": 1000000, "william": 1000000}

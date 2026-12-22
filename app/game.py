@@ -39,29 +39,35 @@ def checkSeason(username):
 def upgradeCar(username, parameter):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    curcar = c.execute("SELECT equipped_car FROM users WHERE username = ?", (username,)).fetchone()[0]
-    curlvl = c.execute("SELECT ? FROM cars WHERE car_id = ?", (parameter, curcar)).fetchone()[0]
+    curcar = c.execute("SELECT equipped_car FROM users WHERE user_id = ?;", (username,)).fetchone()[0]
+    curlvl = c.execute("SELECT ? FROM cars WHERE car_id = ?;", (parameter, curcar)).fetchone()[0]
     if(curlvl < 5):
-        c.execute("UPDATE cars SET ? = ? WHERE user_id = ?", (parameter, curlvl + 1, username))
+        c.execute("UPDATE cars SET ? = ? WHERE user_id = ?;", (parameter, curlvl + 1, username))
     db.commit()
     db.close()
 
 def listCars(username):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    allCars = c.execute("SELECT car_id FROM cars WHERE user_id = ?", (username,)).fetchall()[0]
+    allCars = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (username,)).fetchall()[0]
     db.close()
     return allCars
 
 def listCarUpgrades(username, car):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    upgrades = c.execute("SELECT * FROM cars WHERE user_id = ?", (username,)).fetchall()[0]
+    upgrades = c.execute("SELECT * FROM cars WHERE user_id = ?;", (username,)).fetchall()[0]
     for i in range(2, len(upgrades)):
         upgrades[i] += 1;
     db.close()
     return upgrades[3:]
 
+def equippedCar(username):
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    equippedCar = c.execute("SELECT equipped_car FROM users WHERE user_id = ?;", (username,)).fetchone()[0]
+    db.close()
+    return equippedCar
     
 
 # def upgradeEngine(username):

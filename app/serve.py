@@ -19,8 +19,7 @@ app.secret_key = "Legally Distinct"
 def index():
     if "username" not in session:
         return redirect(url_for("login"))
-    owned = user.get_owned(session['username'])
-    return render_template("home.html", prices = user.get_prices())
+    return render_template("home.html", owned = user.get_owned(session['username']), prices = user.get_prices())
 
 @app.route("/faq")
 def faq():

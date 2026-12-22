@@ -19,7 +19,7 @@ def buyCar(username, car, price):
     curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
     c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - price, username))
     # c.execute("INSERT INTO cars (user_id, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, 1, 1, 1, 1, 1);")
-    # c.execute("INSERT INTO cars (user_id, car_brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, car, 1, 1, 1, 1, 1);")
+    c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, car, 1, 1, 1, 1, 1);")
     # I feel like we should add the car brand as a column in the cars table considering car_id is an integer only
     # Suggestion approved, changing DB - DSK
     db.commit()

@@ -123,7 +123,7 @@ def get_prices():
             "redbull": 1000000, "william": 1000000}
     return prices
 
-def get_owned():
+def get_owned(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
     owned_cars = c.execute("SELECT car_brand FROM cars WHERE user_id = ?;", (identifier,)).fetchall()

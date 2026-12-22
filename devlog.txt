@@ -62,3 +62,10 @@ Added prices to each car
 Changed the default car to a Cadillac
 Added a method to check when to update the season
 Added a method to buy a new car
+
+=============================================================
+sofyaK -- 2026-12-22 1:00
+- added game functions for personalized shop implementation
+- added shop route
+- changed database to include equipped_car in user table
+- changed database to include brand in cars table

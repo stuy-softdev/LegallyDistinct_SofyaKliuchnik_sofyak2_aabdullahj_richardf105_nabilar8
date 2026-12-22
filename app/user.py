@@ -97,19 +97,23 @@ def get_money(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
     wealth = c.execute("SELECT money FROM users WHERE user_id = ?;", (identifier,)).fetchone()
+    db.close()
     return wealth
 
 def get_season_year(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
     year = c.execute("SELECT season_year FROM users WHERE user_id = ?;", (identifier,)).fetchone()
+    db.close()
     return year
 
-def get_car(identifier: str):
+def get_cars(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
-    car = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchone()
-    return car
+    owned_cars = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchall()
+    owned = [item[0] for item in owned_cars]
+    db.close()
+    return cowned
 
 def get_prices():
     prices = {"alpine": 1000000, "astonmarton": 1000000,
@@ -118,6 +122,14 @@ def get_prices():
             "mercedes": 1000000, "racingbull": 1000000,
             "redbull": 1000000, "william": 1000000}
     return prices
+
+def get_owned():
+    db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
+    c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
+    owned_cars = c.execute("SELECT car_brand FROM cars WHERE user_id = ?;", (identifier,)).fetchall()
+    owned = [item[0] for item in owned_cars]
+    db.close()
+    return owned
 
 """
 FOR TESTING PURPOSES ONLY

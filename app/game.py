@@ -21,6 +21,7 @@ def buyCar(username, car, price):
     # c.execute("INSERT INTO cars (user_id, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, 1, 1, 1, 1, 1);")
     # c.execute("INSERT INTO cars (user_id, car_brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, car, 1, 1, 1, 1, 1);")
     # I feel like we should add the car brand as a column in the cars table considering car_id is an integer only
+    # Suggestion approved, changing DB - DSK
     db.commit()
     db.close()
 
@@ -35,7 +36,7 @@ def checkSeason(username):
     db.commit()
     db.close()
 
-def upgradeCar(parameter, username):
+def upgradeCar(username, parameter):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     curcar = c.execute("SELECT equipped_car FROM users WHERE username = ?", (username,)).fetchone()[0]
@@ -44,6 +45,24 @@ def upgradeCar(parameter, username):
         c.execute("UPDATE cars SET ? = ? WHERE user_id = ?", (parameter, curlvl + 1, username))
     db.commit()
     db.close()
+
+def listCars(username):
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    allCars = c.execute("SELECT car_id FROM cars WHERE user_id = ?", (username,)).fetchall()[0]
+    db.close()
+    return allCars
+
+def listCarUpgrades(username, car):
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    upgrades = c.execute("SELECT * FROM cars WHERE user_id = ?", (username,)).fetchall()[0]
+    for i in range(2, len(upgrades)):
+        upgrades[i] += 1;
+    db.close()
+    return upgrades[3:]
+
+    
 
 # def upgradeEngine(username):
 #     db = sqlite3.connect(DB_FILE)

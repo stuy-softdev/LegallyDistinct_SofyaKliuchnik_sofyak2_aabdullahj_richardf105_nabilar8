@@ -26,7 +26,7 @@
         {% if session.get('username') %}
         <a href="{{ url_for('logout') }}">Log Out</a>
         
-        <span class="coins">{{ "{:,}".format(money) if money is defined else "&mdash;"|safe }} coins</span>
+        <span class="coins">{{ "{:,}".format(money) if wealth is defined else "&mdash;"|safe }} coins</span>
         {% endif %}
       </nav>
     </header>

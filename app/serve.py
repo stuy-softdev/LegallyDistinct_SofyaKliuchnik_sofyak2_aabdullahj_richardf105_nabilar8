@@ -63,7 +63,7 @@ def shop():
     direction = auth.checkSession(True)
     if direction:
         return redirect(url_for(direction))
-    return render_template("shop.html")
+    return render_template("shop.html", upgrades=game.listCarUpgrades(session['username'], game.equippedCar(session['username'])))
 
 if __name__ == "__main__":
     app.debug = True

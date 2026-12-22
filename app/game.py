@@ -21,6 +21,17 @@ def buyCar(username, price):
     db.commit()
     db.close()
 
+def checkSeason(username)
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    next_round = c.execute("SELECT next_round FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+    if next_round == 23:
+        season = c.execute("SELECT season_year FROM users WHERE user_id = ?", (username,)).fetchone()[0]
+        c.execute("UPDATE users SET next_round = ? WHERE user_id = ?", (1, username))
+        c.execute("UPDATE users SET season_year = ? WHERE user_id = ?", (season + 1, username))
+    db.commit()
+    db.close()
+
 # def upgradeEngine(username):
 #     db = sqlite3.connect(DB_FILE)
 #     c = db.cursor()

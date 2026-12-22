@@ -119,6 +119,10 @@ def get_prices():
             "redbull": 1000000, "william": 1000000}
     return prices
 
+def get_owned():
+    owned = ["cadillac"]
+    return owned
+
 """
 FOR TESTING PURPOSES ONLY
 allows devo to see the first ten records in the user table via CLI

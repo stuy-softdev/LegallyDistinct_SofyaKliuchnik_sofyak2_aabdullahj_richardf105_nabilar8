@@ -57,6 +57,13 @@ def race():
     track = openf1.get_shape_of_track(session_key)
     return render_template("game.html", track=track)
 
+@app.route("/shop")
+def shop():
+    direction = auth.checkSession(True)
+    if direction:
+        return redirect(url_for(direction))
+    return render_template("shop.html")
+
 if __name__ == "__main__":
     app.debug = True
     app.run()

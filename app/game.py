@@ -35,6 +35,16 @@ def checkSeason(username):
     db.commit()
     db.close()
 
+def upgradeCar(parameter, username):
+    db = sqlite3.connect(DB_FILE)
+    c = db.cursor()
+    curcar = c.execute("SELECT equipped_car FROM users WHERE username = ?", (username,)).fetchone()[0]
+    curlvl = c.execute("SELECT ? FROM cars WHERE car_id = ?", (parameter, curcar)).fetchone()[0]
+    if(curlvl < 5):
+        c.execute("UPDATE cars SET ? = ? WHERE user_id = ?", (parameter, curlvl + 1, username))
+    db.commit()
+    db.close()
+
 # def upgradeEngine(username):
 #     db = sqlite3.connect(DB_FILE)
 #     c = db.cursor()

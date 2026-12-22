@@ -113,14 +113,14 @@ def get_cars(identifier: str):
     owned_cars = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchall()
     owned = [item[0] for item in owned_cars]
     db.close()
-    return cowned
+    return owned
 
 def get_prices():
-    prices = {"alpine": 1000000, "astonmarton": 1000000,
-            "audi": 1000000, "ferrari": 1000000,
-            "haas": 1000000, "mclaren": 1000000,
-            "mercedes": 1000000, "racingbull": 1000000,
-            "redbull": 1000000, "william": 1000000}
+    prices = {"alpine": 20000000, "astonmarton": 8000000,
+            "audi": 14000000, "ferrari": 32000000,
+            "haas": 17000000, "mclaren": 26000000,
+            "mercedes": 35000000, "racingbull": 23000000,
+            "redbull": 29000000, "william": 11000000}
     return prices
 
 def get_owned(identifier: str):

@@ -8,7 +8,8 @@ def earnMoney(username, place):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
-    c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney + 140000000 - 9000000 * place, username))
+    if place < 16:
+        c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney + 140000000 - 9000000 * place, username))
     db.commit()
     db.close()
     

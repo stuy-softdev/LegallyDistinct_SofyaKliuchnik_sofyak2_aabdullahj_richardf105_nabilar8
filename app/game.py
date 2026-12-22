@@ -13,11 +13,14 @@ def earnMoney(username, place):
     db.commit()
     db.close()
     
-def buyCar(username, price):
+def buyCar(username, car, price):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
     curmoney = c.execute("SELECT money FROM users WHERE user_id = ?", (username,)).fetchone()[0]
     c.execute("UPDATE users SET money = ? WHERE user_id = ?", (curmoney - price, username))
+    # c.execute("INSERT INTO cars (user_id, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, 1, 1, 1, 1, 1);")
+    # c.execute("INSERT INTO cars (user_id, car_brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES (username, car, 1, 1, 1, 1, 1);")
+    # I feel like we should add the car brand as a column in the cars table considering car_id is an integer only
     db.commit()
     db.close()
 

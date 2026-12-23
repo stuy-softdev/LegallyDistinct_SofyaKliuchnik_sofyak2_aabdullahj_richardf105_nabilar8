@@ -12,6 +12,7 @@ import openf1
 import sim
 import user
 import upgrades
+import sound
 
 app = Flask(__name__)
 app.secret_key = "Legally Distinct"
@@ -126,7 +127,8 @@ def shop():
         return redirect(url_for(direction))
     username = session["username"]
     equip=game.equippedBrand(username)
-    return render_template("shop.html", upgrades=game.listCarUpgrades(username, game.equippedCar(username)), equipped=equip, prices=upgrades.upgrade_cost(game.listCarUpgrades(session["username"], equip)))
+    cursound = sound.getSound()
+    return render_template("shop.html", sound=cursound, upgrades=game.listCarUpgrades(username, game.equippedCar(username)), equipped=equip, prices=upgrades.upgrade_cost(game.listCarUpgrades(session["username"], equip)))
 
 @app.route("/upgrade", methods=["POST"])
 def upgrade():

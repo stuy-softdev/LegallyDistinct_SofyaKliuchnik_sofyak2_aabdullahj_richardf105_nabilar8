@@ -1,16 +1,51 @@
 {% extends "base.html" %}
 {% block title %}Race | Formula 0{% endblock %}
 {% block content %}
-  <h1>Round <span class="placeholder">[#]</span></h1>
+  
+  <p>
+    Circuit: <strong id="circuit"></strong><br>
+    Weather:
+    {% if weather %}
+    <strong>{{ weather.condition }}, {{ weather.temp }}&deg;C, wind {{ weather.wind }} km/h</strong>
+    {% else %}
+    <span class="muted">not available</span>
+    {% endif %}
+  </p>
 
   <section class="track-panel">
     <h2>Track</h2>
-    
-    <canvas id="track" width="600" height="300" {% if track is defined %}data-track='{{ track|tojson }}'{% endif %}></canvas>
+    <p id="race-status" class="race-status"></p>
+    <canvas id="track" width="1200" height="600" role="img" aria-label="Map of the track with every car on it"
+            data-pictures="{{ url_for('static', filename='images/car_images/') }}"
+            data-race='{{ race|tojson }}'></canvas>
   </section>
 
-  <section class="results">
-    <h2>Result</h2>
-    <p class="placeholder">[RESULT]</p>
+  
+  {% if moment %}
+  <section id="decision" hidden>
+    <h2>{{ moment.title }}</h2>
+    <p>{{ moment.text }}</p>
+    <form method="POST" action="/game" class="decision">
+      <input type="hidden" name="number" value="{{ moment.number }}">
+      {% for option in moment.options %}
+      <button type="submit" name="pick" value="{{ option.id }}">{{ option.label }}</button>
+      <span>{{ option.hint }}</span>
+      {% endfor %}
+    </form>
   </section>
+  {% endif %}
+
+  
+  <section id="result" hidden>
+    <h2>Result</h2>
+    <p>You finished <strong id="place"></strong>.</p>
+    {% if prize is defined %}
+    <p>Prize money: <strong>{{ "{:,}".format(prize) }}</strong> coins</p>
+    <form method="POST" action="/next-race">
+      <button type="submit">Collect and go to the next race</button>
+    </form>
+    {% endif %}
+  </section>
+
+  <script src="{{ url_for('static', filename='race.js') }}"></script>
 {% endblock %}

@@ -254,7 +254,7 @@ details p {
     border: 1px solid #e3b9b9;
 }
 
-/* ---- coins in the top bar + Buy in the showroom ---- */
+/* ---- coins in the top bar + buy in the showroom ---- */
 .coins {
     color: white;
     margin-left: 15px;
@@ -265,6 +265,7 @@ details p {
 
 .buy {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     margin-top: 6px;
@@ -276,10 +277,97 @@ details p {
     font-weight: bold;
 }
 
-.buy button:enabled {
+.buy button:disabled {
     background-color: #f4b6b6;
     color: #3a0d0d;
     cursor: default;
+}
+
+.buy-error {
+    width: 100%;
+    margin: 4px 0 0;
+    font-size: 0.85em;
+    color: #e10600;
+}
+
+.equipped {
+    margin: 6px 0 0;
+}
+
+.garage .car + .car {
+    margin-top: 24px;
+}
+
+/* ---- shop ---- */
+.shop-car {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    display: block;
+}
+
+.upgrades {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.upgrades th,
+.upgrades td {
+    text-align: left;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid #e3b9b9;
+}
+
+.upgrades thead th {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    color: #8a5a5a;
+    border-bottom: 2px solid #e10600;
+}
+
+.upgrades .buy {
+    margin: 0;
+}
+
+.level-bar {
+    display: inline-block;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.level-bar i {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    margin-right: 2px;
+    vertical-align: middle;
+    background: #f4b6b6;
+}
+
+.level-bar i.on {
+    background: #e10600;
+}
+
+/* ---- race status + decisions ---- */
+.race-status {
+    margin: 0;
+    padding: 8px 12px;
+    background: #15151e;
+    color: white;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.decision {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 16px;
+    align-items: center;
+}
+
+.decision button {
+    font-size: 1em;
+    text-align: left;
 }
 
 /*  this for small screens */
@@ -317,5 +405,24 @@ details p {
 
     .coins {
         border-left: none;
+    }
+
+  
+    .upgrades th:nth-child(2),
+    .upgrades td:nth-child(2) {
+        display: none;
+    }
+
+    .level-bar {
+        display: block;
+    }
+
+    .decision {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .decision span {
+        margin-bottom: 10px;
     }
 }

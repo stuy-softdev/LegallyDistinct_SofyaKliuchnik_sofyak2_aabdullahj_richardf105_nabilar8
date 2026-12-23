@@ -82,7 +82,7 @@ NabilaR -- 2026-12-22 9:08
 - added weather.py, which uses open meteo API to get the weather at the circuit
 
 =============================================================
-fengR -- 2026-12-22 7:30
+fengR -- 2026-12-22 3:50
 - Made owned cars dynamic instead of hardcoded
 - Made prices based on car ranking
 - Added car brand to cars table in database

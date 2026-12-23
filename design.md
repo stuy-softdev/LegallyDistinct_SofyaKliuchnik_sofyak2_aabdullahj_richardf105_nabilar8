@@ -34,10 +34,10 @@ Features that must be completed:
 - Shop to buy modifications for vehicles  
 - Saving user progress  
 - Ability to race more than once  
-- Change race results depending on randomized weather/track  
 - Ability to compare race results  
 
 # Stretch Features:  
+- Change race results depending on randomized weather/track  
 - Reputation System: the higher your reputation, the more money the user will earn after a race, with or without winning. Reputation increases more with the higher win streak you get.  
 - Skipping races: displays the race conditions/track before the race begins. Gives the user the option to skip the race. If the user skips the race, reputation takes a hit but the win streak is maintained.  
 - Aesthetic customization: change the way the car looks based on user choices and car kit  
@@ -55,19 +55,20 @@ Features that must be completed:
 # Team Ownership Plan  
 | Team Member | Primary Ownership | Secondary Ownership  | Specific Deliverables                        |
 |-------------|-------------------|----------------------|----------------------------------------------|
-| Sofya       | game.py           | serve.py, javascript | Dynamic content                              |
+| Sofya       | game.py           | serve.py, shop.html | Dynamic content                              |
 | Richard     | db.py             | openf1.py, auth.py   | Organizing database, Updating user session   |
-| Nabila      | sim.py            | API files            | working simulation engine, implementing APIs |
+| Nabila      | sim.py            | API files JavaScript | working simulation engine, implementing APIs |
 | Aabdullah   | frontend          | CSS, HTML            | visuals                                      |
 
 # Component List:  
 - Flash routing (serve.py): Logging in, opening a race’s info before the race happens, calling functions, returning a page or JSON  
 - Authentication module (auth.py): Register, login, logout, password hashing using werkzeug.  
 - Database module (db.py): SQLite code, creates tables w/ users, cars, results, and whatever the API cache contains.  
-- API files (openf1.py, weather api, etc)  
+- API files (openf1.py, weather.py, sound.py)  
 - Simulation engine (sim.py)  
 - User Profile (user.py) Shows the current amount of money, available cars, and available modifications  
-- Game logic (game.py): For the money, upgrades, and your season progression  
+- Game logic (game.py): For the money, upgrades, and your season progression
+- Upgrades (upgrade.py): contains upgrade-specific helper functions
 - Templates: Jinja and HTML to render each page  
 - Static files: CSS And JavaScript  
 
@@ -108,43 +109,38 @@ flowchart TD
 
 # HTML Templates:  
 
-# index.html  
-forward-facing landing page. (IF logged in, serve.py redirects to profile.html)  
-- Description about app’s purpose  
-- Button to signup.html
-
-# signup.html  
-user login/signup page. (IF logged in, serve.py redirects to profile.html)  
-- when user first renders signup.html, shows form to login but provides link to “sign up”  
-  - In login.html: “Don't have an account yet? <a href="/signup">Sign up</a>”  
-- Link redirects to signup.html, shows form to sign up  
-- redirects to profile.html if login/signup information is applicable according to user.py  
-
-# profile.html  
-landing page for logged-in users (IF NOT logged in, serve.py redirects to index.html)  
-- Displays the user’s current stats, including:  
-  - How much money they have  
-  - What vehicles they own  
-  - Modifications they can apply  
-  - Wins and Losses  
-- Includes a “start game button” that redirects to game.html  
-- Includes a “buy upgrades” button that redirects to shop.html
-
-# shop.html  
-page where you can buy new items (IF NOT logged in, serve.py redirects to index.html)  
-- Displays item lists sorted by category, including:  
-  - Vehicles  
-  - Modifications  
-- Each item will have a pricetag  
-- When an item is bought it will deduct the pricetag amount from the user’s money amount, unless the user does not have enough money  
+# index.html
+- NO LONGER IN USE
+- original login/signup functionality taken by signup.html
+- original information functionality taken by faq.html
+# signup.html    
+- Provides option to login. 
+- If accurate login is provided, logs in and redirects to home.html
+- If sign up is pressed, displays sign up page.
+- If valid sign up is provided, logs in and redirects to home.html
+- ELSE displays appropriate error messages. 
+# profile.html   
+- NO LONGER IN USE
+- Original functionality has been taken by home.html
+# shop.html 
+- Displays purchasable upgrades
+- Allows user to purchase upgrades
+- When an item is bought it will deduct the pricetag amount from the user’s money amount, unless the user does not have enough money
 - If the user cannot afford an item but attempts to buy it, an error message will pop up
+# game.html 
+- The user will compete against several other fake users
+- The user will need to make strategic decisions about customization to win
+- An element of chance will be added to the game
+# base.html
+- Contains the basic start and end block of an HTML file for reference in other files.
+- Contains nav bar information
+# faq.html
+- Displays the FAQ information. 
+# home.html
+- Displays the user’s cars
+- Displays cars not yet owned by the user
+- Acts as default page for logged in users
 
-# game.html  
-page to play the game (IF NOT logged in, serve.py redirects to index.html)  
-- The user will compete against several other fake users  
-- The user will need to make strategic decisions about customization to win  
-- An element of chance will be added to the game  
-- Weather conditions affect car speeds  
 
 # Site map:
 ```mermaid
@@ -175,6 +171,7 @@ flowchart TD
 | password_hash         | TEXT    |
 | money                 | INTEGER |
 | season_year           | INTEGER |
+| season_points | INTEGER |
 | next_round            | INTEGER |
 
 # Cars  
@@ -187,9 +184,9 @@ flowchart TD
 | chassis_level                       | INTEGER |
 | reliability_level                   | INTEGER |
 | pitcrew_level                       | INTEGER |
-| More Levels TBD                     |         |
+| brand                    | TEXT |
 
-# Race Results  
+# Results  
 | Column | Type |
 | --- | --- |
 | result_id (PRIMARY KEY, autoincrement) | INTEGER               |
@@ -199,9 +196,8 @@ flowchart TD
 | finish position                        | INTEGER (null if DNF) |
 | total time                             | REAL (in seconds)     |
 | Prize money                            | INTEGER               |
-| More Results TBD                       |                       |
 
-# API Endpoints/Database Design  
+# API_Cache 
 | Column | Type |
 | --- | --- |
 | driver_number                                | Pull the driver number |
@@ -254,6 +250,5 @@ flowchart TD
 # Completion Criteria (“Definition of ‘Done’”):  
 - Core features implemented and functional  
 - API requirement is met and all APIs are fully integrated  
-- All devos satisfied with amount of stretch features implemented  
-- Testing for all stretch features accomplished  
+- Niche testing for all stretch features accomplished  
 - Target Ship Date reached  

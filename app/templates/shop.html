@@ -58,6 +58,21 @@
   <h2>Cars</h2>
   <p>New cars are in the <a href="{{ url_for('index') }}">showroom</a>.</p>
  
+ <audio id="buy-sound" src="{{ sound }}" preload="auto"></audio>
+<script>
+  const sound = document.getElementById("buy-sound");
+
+  document.querySelectorAll("form.buy").forEach(form => {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      form.querySelector("button").disabled = true;
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+      setTimeout(() => form.submit(), 500);
+    });
+  });
+</script>
+ 
 {% endblock %}
 
 /*

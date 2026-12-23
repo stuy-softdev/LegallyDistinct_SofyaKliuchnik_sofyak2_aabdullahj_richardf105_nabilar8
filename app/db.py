@@ -12,8 +12,8 @@ c.execute("CREATE TABLE IF NOT EXISTS cars (car_id INTEGER PRIMARY KEY AUTOINCRE
 # c.execute("CREATE TABLE IF NOT EXISTS cars (car_id INTEGER PRIMARY KEY AUTOINCREMENT, user_id TEXT, car_brand TEXT, engine_level INTEGER, aero_level INTEGER, chassis_level INTEGER, reliability_level INTEGER, pitcrew_level INTEGER, FOREIGN KEY(user_id) REFERENCES users(user_id));")
 c.execute("CREATE TABLE IF NOT EXISTS results (result_id INTEGER PRIMARY KEY AUTOINCREMENT, user_id, season_year INTEGER, round INTEGER, finish_position INTEGER, total_time INTEGER, prize_money INTEGER, FOREIGN KEY(user_id) REFERENCES users(user_id));")
 c.execute("CREATE TABLE IF NOT EXISTS api_cache (driver_number INTEGER, speed INTEGER, lap_duration INTEGER);")
-c.execute("REPLACE INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);",("anniejumpcannon", generate_password_hash("Betelgeuse"), 9000000, 2024, 1))
-    
+c.execute("INSERT OR IGNORE INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);", ("anniejumpcannon", generate_password_hash("Betelgeuse"), 900000000000, 2024, 1))
+c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) SELECT ?, 'cadillac', 1, 1, 1, 1, 1 WHERE NOT EXISTS (SELECT 1 FROM cars WHERE user_id = ?);", ("anniejumpcannon", "anniejumpcannon"))    
 
 db.commit()
 db.close() 

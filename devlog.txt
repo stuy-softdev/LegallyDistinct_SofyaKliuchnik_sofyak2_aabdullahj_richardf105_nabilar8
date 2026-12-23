@@ -82,3 +82,7 @@ SofyaK -- 2026-12-23 12:03
 - added non-game-breaking code
 - remembered that the sign up error is caused not by our code but by the existence of old databases
 - updated design doc
+
+SofyaK -- 2026-12-23 4:59
+
+-FINALIZED

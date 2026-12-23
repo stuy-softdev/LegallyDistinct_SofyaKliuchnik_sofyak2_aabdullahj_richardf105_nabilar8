@@ -1,16 +1,13 @@
 fengR -- 2026-12-15 15:35
 - Created all files and initialized database
-
 =============================================================
 ajaami -- 2026 - 12 - 16 14:12
 - Added starter html code (pulled from prior work for ease)
-
 =============================================================
 fengR -- 2026-12-16 14:25
 - Wrote in starter code for user authentication and methods
 - Aligned parameters with current database structure
 - Added base code for serve.py
-
 =============================================================
 NabilaR -- 2026-12-16 18:50
 - Stay at home go brrrrr
@@ -21,18 +18,15 @@ NabilaR -- 2026-12-16 18:50
 - password hashed
 - login achieved YIPPIE
 - apis played with
-
 =============================================================
 fengR -- 2026-12-16 23:48
 - Reformatted design.pdf to fit in design.md
 - Updated both design.pdf and design.md with more accurate information
-
 =============================================================
 fengR -- 2026-12-17 15:35
 - Added display methods in user.py
 - Added method to get the amount of money a user has
 - Added method to get the current season year
-
 =============================================================
 sofyaK -- 2026-12-18 6:06
 - Added README.md Launch Codes and Installation Guide
@@ -45,11 +39,9 @@ NabilaR -- 2026-12-19 11:20
 - openf1.py is basically finished for now
   - added function get_shape_of_track that track's a driver's movement to create a sketch of the trach
   - helper functions for sim.py
-
 =============================================================
 fengR -- 2026-12-21 12:00
 - Added upgrade methods to game.py
-
 =============================================================
 NabilaR -- 2026-12-21 18:00
 - worked on sim.py, moved the race sim code into the repo
@@ -61,14 +53,12 @@ ajaami -- 2026-12-21 12:59
 - made dropdown menus + show and hide pswd using js
 - made the login screen look better
 - didn't work on game frontend bc no backend 
-
 =============================================================
 fengR -- 2026-12-22 7:30
 - Added prices to each car
 - Changed the default car to a Cadillac
 - Added a method to check when to update the season
 - Added a method to buy a new car
-
 =============================================================
 sofyaK -- 2026-12-22 13:00
 - added game functions for personalized shop implementation
@@ -76,18 +66,16 @@ sofyaK -- 2026-12-22 13:00
 - changed database to include equipped_car in user table
 - changed database to include brand in cars table
 =============================================================
-NabilaR -- 2026-12-22 9:08
-- added upgrades.py, has the cost of each car upgrade, every level for the engine, aero, chassis, pit crew
-- also has functions for player's lap time, pit stop titme, speed, and how far each car is to be displayed
-- added weather.py, which uses open meteo API to get the weather at the circuit
-
-=============================================================
 fengR -- 2026-12-22 3:50
 - Made owned cars dynamic instead of hardcoded
 - Made prices based on car ranking
 - Added car brand to cars table in database
 - Added methods to get cars both id and brand wise
-
+=============================================================
+NabilaR -- 2026-12-22 9:08
+- added upgrades.py, has the cost of each car upgrade, every level for the engine, aero, chassis, pit crew
+- also has functions for player's lap time, pit stop titme, speed, and how far each car is to be displayed
+- added weather.py, which uses open meteo API to get the weather at the circuit
 =============================================================
 SofyaK -- 2026-12-23 12:03
 - added bug fixes

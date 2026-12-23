@@ -1,15 +1,19 @@
 # upgrade costs + how fast the player's car is
 # levels looks like {"engine": 2, "aero": 0, "chassis": 1, "pit_crew": 0}
 
+
 base_costs = {"engine": 1000, "aero": 800, "chassis": 600, "pit_crew": 300}
 growth = {"engine": 1.6, "aero": 1.5, "chassis": 1.4, "pit_crew": 1.3}
-
+kinds = ["engine", "aero", "chassis", "pit_crew"]
 
 # price of the next level, None if its already maxed out (level 5)
-def upgrade_cost(kind, level):
-    if level >= 5:
-        return None
-    cost = base_costs[kind] * growth[kind] ** level
+def upgrade_cost(listofupgrades):
+    cont = 0
+    for i in listofupgrades:
+        if i >= 5:
+            return None
+        cost = base_costs[kinds[cont]] * growth[kinds[cont]] ** i
+        cont += 1
     return round(cost / 10) * 10
 
 

@@ -2,16 +2,15 @@
 {% block title %}Shop | Formula 0{% endblock %}
 {% block content %}
   
-  {% set price = 9000000 %}
   {% set max_level = 10 %}
 
   
   {% set parts = [
-    ("engine_level", "Engine", "Faster laps"),
-    ("aero_level", "Aero", "Faster laps"),
-    ("chassis_level", "Chassis", "Faster laps"),
-    ("reliability_level", "Reliability", "Pushing wears your tyres less"),
-    ("pitcrew_level", "Pit crew", "Shorter pit stops"),
+    ("engine_level", "Engine", "Faster laps", prices[0]),
+    ("aero_level", "Aero", "Faster laps", prices[1]),
+    ("chassis_level", "Chassis", "Faster laps", prices[2]),
+    ("reliability_level", "Reliability", "Pushing wears your tyres less", prices[3]),
+    ("pitcrew_level", "Pit crew", "Shorter pit stops", prices[4]),
   ] %}
 
   <h1>Shop</h1>
@@ -21,14 +20,14 @@
   {% if equipped is defined %}
   <img class="shop-car" src="{{ url_for('static', filename='images/car_images/' ~ equipped ~ '.avif') }}" alt="Your car">
   {% endif %}
-  <p>Upgrades go on the car you race. Each level costs {{ "{:,}".format(price) }} coins.</p>
+  <p>Upgrades go on the car you race.</p>
 
   <table class="upgrades">
     <thead>
       <tr><th>Part</th><th>What it does</th><th>Level</th><th></th></tr>
     </thead>
     <tbody>
-      {% for column, title, effect in parts %}
+      {% for column, title, effect, price in parts %}
      
       {% set level = upgrades[loop.index0] - 1 %}
       <tr>
@@ -44,7 +43,7 @@
           {% if level >= max_level %}
           Maxed out
           {% else %}
-          <form class="buy" method="POST" action="/upgrade" data-price="{{ price }}">
+          <form class="buy" method="POST" action="/upgrade" data-price=price>
             <input type="hidden" name="part" value="{{ column }}">
             <button type="submit" {% if money is not defined %}disabled{% endif %}>Upgrade</button>
             <p class="buy-error" role="alert"></p>

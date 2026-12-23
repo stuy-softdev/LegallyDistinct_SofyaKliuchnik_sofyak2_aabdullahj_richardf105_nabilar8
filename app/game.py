@@ -63,12 +63,12 @@ def listCars(username):
 def listCarUpgrades(username, car):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    upgrades = list(c.execute("SELECT * FROM cars WHERE user_id = ?;", (username,)).fetchall()[0])
-    for i in range(3, len(upgrades)):
-        upgrades[i] += 1;
-    levels = c.execute("SELECT * FROM cars WHERE car_id = ?;", (car,)).fetchone()[3:]
+    wkdc = [0, 0, 0, 0]
+    if(not (c.execute("SELECT * FROM cars WHERE car_id = ?;", (car,)).fetchone() is None)):
+        levels = c.execute("SELECT * FROM cars WHERE car_id = ?;", (car,)).fetchone()[3:]
+        wkdc = [level + 1 for level in levels]
     db.close()
-    return [level + 1 for level in levels]
+    return wkdc
 
 def equippedCar(username):
     db = sqlite3.connect(DB_FILE)

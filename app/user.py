@@ -41,7 +41,6 @@ def addUser(handle: str, password: str):
     else:
         c.execute("INSERT INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);",(handle, generate_password_hash(password), 9000000, 2024, 1))
         c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES(?, 'cadillac', 1, 1, 1, 1, 1);", (handle,))
->>>>>>> 1885a07cd7cd949046417d746433768a93a7848c5f34bab47dfbb2feceec2db3
         db.commit()
         db.close()
         print("new user created")

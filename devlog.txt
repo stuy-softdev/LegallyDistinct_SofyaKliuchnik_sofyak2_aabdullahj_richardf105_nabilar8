@@ -78,3 +78,10 @@ NabilaR -- 2026-12-22 9:08
 - added upgrades.py, has the cost of each car upgrade, every level for the engine, aero, chassis, pit crew
 - also has functions for player's lap time, pit stop titme, speed, and how far each car is to be displayed
 - added weather.py, which uses open meteo API to get the weather at the circuit
+
+=============================================================
+SofyaK -- 2026-12-23 12:03
+- added bug fixes
+- added non-game-breaking code
+- remembered that the sign up error is caused not by our code but by the existence of old databases
+- updated design doc

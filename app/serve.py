@@ -11,6 +11,7 @@ import game
 import openf1
 import sim
 import user
+import upgrades
 
 app = Flask(__name__)
 app.secret_key = "Legally Distinct"
@@ -124,7 +125,8 @@ def shop():
     if direction:
         return redirect(url_for(direction))
     username = session["username"]
-    return render_template("shop.html", upgrades=game.listCarUpgrades(username, game.equippedCar(username)), equipped=game.equippedBrand(username))
+    equip=game.equippedBrand(username)
+    return render_template("shop.html", upgrades=game.listCarUpgrades(username, game.equippedCar(username)), equipped=equip, prices=upgrades.upgrade_cost(game.listCarUpgrades(session["username"], equip)))
 
 @app.route("/upgrade", methods=["POST"])
 def upgrade():

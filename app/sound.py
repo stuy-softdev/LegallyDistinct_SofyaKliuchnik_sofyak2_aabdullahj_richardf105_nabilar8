@@ -15,3 +15,11 @@ def getSound(): #gets the Sound and returns valid src for <audio> html tag
     return json.load(response)["previews"]["preview-hq-mp3"]
     
 print(getSound())
+
+"""
+function play() {
+  var audio = new Audio('sound.getSound()');
+  audio.play();
+} 
+Function for playing audio javascript.
+"""

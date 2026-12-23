@@ -362,7 +362,6 @@ def make_page_data(race, team, player):
 
 
 if __name__ == "__main__":
-    #plays one race in an audi and saves it to a file for aabdullah
     race = load_race(11436) # Abu Dhabi
     print(race["total"], race["moments"]) # -> 58 [14, 29, 43]
     for team in TEAMS:
@@ -377,3 +376,4 @@ if __name__ == "__main__":
     file = open("sample_race.json", "w")
     file.write(json.dumps(data))
     file.close()
+    # aabdullah use this to test plspsplspsplspl tyyy

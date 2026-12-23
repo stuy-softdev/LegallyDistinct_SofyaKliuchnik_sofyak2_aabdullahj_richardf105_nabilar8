@@ -1,15 +1,15 @@
 fengR -- 2026-12-15 15:35
-Created all files and initialized database
+- Created all files and initialized database
 
 =============================================================
 ajaami -- 2026 - 12 - 16 14:12
-Added starter html code (pulled from prior work for ease)
+- Added starter html code (pulled from prior work for ease)
 
 =============================================================
 fengR -- 2026-12-16 14:25
-Wrote in starter code for user authentication and methods
-Aligned parameters with current database structure
-Added base code for serve.py
+- Wrote in starter code for user authentication and methods
+- Aligned parameters with current database structure
+- Added base code for serve.py
 
 =============================================================
 NabilaR -- 2026-12-16 18:50
@@ -24,12 +24,14 @@ NabilaR -- 2026-12-16 18:50
 
 =============================================================
 fengR -- 2026-12-16 23:48
-Reformatted design.pdf to fit in design.md
-Updated both design.pdf and design.md with more accurate information
+- Reformatted design.pdf to fit in design.md
+- Updated both design.pdf and design.md with more accurate information
 
 =============================================================
 fengR -- 2026-12-17 15:35
-Added display methods in user.py
+- Added display methods in user.py
+- Added method to get the amount of money a user has
+- Added method to get the current season year
 
 =============================================================
 sofyaK -- 2026-12-18 6:06
@@ -46,7 +48,7 @@ NabilaR -- 2026-12-19 11:20
 
 =============================================================
 fengR -- 2026-12-21 12:00
-Added upgrade methods to game.py
+- Added upgrade methods to game.py
 
 =============================================================
 NabilaR -- 2026-12-21 18:00
@@ -62,10 +64,10 @@ ajaami -- 2026-12-21 12:59
 
 =============================================================
 fengR -- 2026-12-22 7:30
-Added prices to each car
-Changed the default car to a Cadillac
-Added a method to check when to update the season
-Added a method to buy a new car
+- Added prices to each car
+- Changed the default car to a Cadillac
+- Added a method to check when to update the season
+- Added a method to buy a new car
 
 =============================================================
 sofyaK -- 2026-12-22 13:00
@@ -78,6 +80,13 @@ NabilaR -- 2026-12-22 9:08
 - added upgrades.py, has the cost of each car upgrade, every level for the engine, aero, chassis, pit crew
 - also has functions for player's lap time, pit stop titme, speed, and how far each car is to be displayed
 - added weather.py, which uses open meteo API to get the weather at the circuit
+
+=============================================================
+fengR -- 2026-12-22 7:30
+- Made owned cars dynamic instead of hardcoded
+- Made prices based on car ranking
+- Added car brand to cars table in database
+- Added methods to get cars both id and brand wise
 
 =============================================================
 SofyaK -- 2026-12-23 12:03

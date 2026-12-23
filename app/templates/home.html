@@ -3,10 +3,10 @@
 {% block content %}
 
   {% set cars = [
-    ("alpine", "Alpine"), ("astonmarton", "Aston Martin"), ("audi", "Audi"),
-    ("cadillac", "Cadillac"), ("ferrari", "Ferrari"), ("haas", "Haas"),
-    ("mclaren", "McLaren"), ("mercedes", "Mercedes"), ("racingbull", "Racing Bulls"),
-    ("redbull", "Red Bull"), ("william", "Williams"),
+    ("mercedes", "Mercedes", 1), ("ferrari", "Ferrari", 2), ("redbull", "Red Bull", 3),
+    ("mclaren", "McLaren", 4), ("racingbull", "Racing Bulls", 5), ("alpine", "Alpine", 6),
+    ("haas", "Haas", 7), ("audi", "Audi", 8), ("william", "Williams", 9),
+    ("astonmarton", "Aston Martin", 10), ("cadillac", "Cadillac", 11),
   ] %}
 
   <h1>Garage</h1>
@@ -14,29 +14,40 @@
 
   <h2>Your Cars</h2>
   <div class="garage">
-  {% for file, name in cars if file in owned %}
+  {% for file, name, place in cars if file in owned %}
   <figure class="car owned">
     <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}">
-    <figcaption>{{ name }}</figcaption>
+    <figcaption>{{ name }} <span class="muted">&mdash; P{{ place }} in 2026</span></figcaption>
+    {% if equipped is defined %}
+    {% if file == equipped %}
+    <p class="equipped">You race this car</p>
+    {% else %}
+    <form method="POST" action="/equip">
+      <input type="hidden" name="car" value="{{ file }}">
+      <button type="submit">Race this car</button>
+    </form>
+    {% endif %}
+    {% endif %}
   </figure>
   {% endfor %}
   </div>
 
   <h2>Showroom</h2>
-  <p>Cars you haven't bought yet.</p>
+  <p>Cars you haven't bought yet</p>
   <div class="showroom">
-  {% for file, name in cars if file not in owned %}
+  {% for file, name, place in cars if file not in owned %}
   <figure class="car">
     <img src="{{ url_for('static', filename='images/car_images/' ~ file ~ '.avif') }}" alt="{{ name }}" loading="lazy">
-    <figcaption>{{ name }} <span class="muted">&mdash; not owned</span></figcaption>
-    {# prices and /buy come from the backend; the button stays disabled until they exist #}
-    <form class="buy" method="POST" action="/buy">
+    <figcaption>{{ name }} <span class="muted">P{{ place }} in 2026</span></figcaption>
+    {% if file in prices %}
+    {# the button stays disabled until the backend sends money #}
+    <form class="buy" method="POST" action="/buy" data-price="{{ prices[file] }}">
       <input type="hidden" name="car" value="{{ file }}">
-      <span class="price">
-        {% if prices is defined %}{{ "{:,}".format(prices[file]) }}{% else %}<span class="placeholder">[PRICE]</span>{% endif %} coins
-      </span>
-      <button type="submit" {% if prices is not defined or money is not defined %}disabled{% endif %}>Buy</button>
+      <span class="price">{{ "{:,}".format(prices[file]) }} coins</span>
+      <button type="submit" {% if money is not defined %}disabled{% endif %}>Buy</button>
+      <p class="buy-error" role="alert"></p>
     </form>
+    {% endif %}
   </figure>
   {% endfor %}
   </div>

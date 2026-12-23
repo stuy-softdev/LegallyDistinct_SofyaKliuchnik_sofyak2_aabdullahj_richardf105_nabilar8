@@ -45,7 +45,7 @@
           {% else %}
           <form class="buy" method="POST" action="/upgrade" data-price=price>
             <input type="hidden" name="part" value="{{ column }}">
-            <button type="submit" {% if money is not defined %}disabled{% endif %} onclick="Audio(sound).play();" >Upgrade</button>
+            <button type="submit" {% if money is not defined %}disabled{% endif %}>Upgrade</button>
             <p class="buy-error" role="alert"></p>
           </form>
           {% endif %}

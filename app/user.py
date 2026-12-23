@@ -40,7 +40,7 @@ def addUser(handle: str, password: str):
         return "ERROR: username in use!"
     else:
         c.execute("INSERT INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);",(handle, generate_password_hash(password), 0, 2024, 1))
-        c.execute("INSERT INTO cars (user_id, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES(?, 1, 1, 1, 1, 1);", (handle,))
+        c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES(?, '''cadillac''', 1, 1, 1, 1, 1);", (handle,))
         db.commit()
         db.close()
         print("new user created")
@@ -97,19 +97,39 @@ def get_money(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
     wealth = c.execute("SELECT money FROM users WHERE user_id = ?;", (identifier,)).fetchone()
+    db.close()
     return wealth
 
 def get_season_year(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
     year = c.execute("SELECT season_year FROM users WHERE user_id = ?;", (identifier,)).fetchone()
+    db.close()
     return year
 
-def get_car(identifier: str):
+def get_cars(identifier: str):
     db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
     c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
-    car = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchone()
-    return car
+    owned_cars = c.execute("SELECT car_id FROM cars WHERE user_id = ?;", (identifier,)).fetchall()
+    owned = [item[0] for item in owned_cars]
+    db.close()
+    return owned
+
+def get_prices():
+    prices = {"alpine": 20000000, "astonmarton": 8000000,
+            "audi": 14000000, "ferrari": 32000000,
+            "haas": 17000000, "mclaren": 26000000,
+            "mercedes": 35000000, "racingbull": 23000000,
+            "redbull": 29000000, "william": 11000000}
+    return prices
+
+def get_owned(identifier: str):
+    db = sqlite3.connect(DB_FILE) #open if file exists, otherwise create
+    c = db.cursor()               #facilitate db ops -- you will use cursor to trigger db events
+    owned_cars = c.execute("SELECT brand FROM cars WHERE user_id = ?;", (identifier,)).fetchall()
+    owned = [item[0].strip('''/'"''') for item in owned_cars]
+    db.close()
+    return owned
 
 """
 FOR TESTING PURPOSES ONLY

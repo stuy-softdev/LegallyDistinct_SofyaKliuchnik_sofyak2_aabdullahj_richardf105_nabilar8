@@ -55,3 +55,17 @@ ajaami -- 2026-12-21 12:59
 - made dropdown menus + show and hide pswd using js
 - made the login screen look better
 - didn't work on game frontend bc no backend 
+
+=============================================================
+fengR -- 2026-12-22 7:30
+Added prices to each car
+Changed the default car to a Cadillac
+Added a method to check when to update the season
+Added a method to buy a new car
+
+=============================================================
+sofyaK -- 2026-12-22 13:00
+- added game functions for personalized shop implementation
+- added shop route
+- changed database to include equipped_car in user table
+- changed database to include brand in cars table

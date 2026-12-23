@@ -276,7 +276,7 @@ details p {
     font-weight: bold;
 }
 
-.buy button:disabled {
+.buy button:enabled {
     background-color: #f4b6b6;
     color: #3a0d0d;
     cursor: default;

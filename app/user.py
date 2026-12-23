@@ -40,7 +40,7 @@ def addUser(handle: str, password: str):
         return "ERROR: username in use!"
     else:
         c.execute("INSERT INTO users (user_id, password_hash, money, season_year, next_round) VALUES(?, ?, ?, ?, ?);",(handle, generate_password_hash(password), 0, 2024, 1))
-        c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES(?, '''cadillac''', 1, 1, 1, 1, 1);", (handle,))
+        c.execute("INSERT INTO cars (user_id, brand, engine_level, aero_level, chassis_level, reliability_level, pitcrew_level) VALUES(?, 'cadillac', 1, 1, 1, 1, 1);", (handle,))
         db.commit()
         db.close()
         print("new user created")

@@ -56,7 +56,7 @@ def listCars(username):
 def listCarUpgrades(username, car):
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    upgrades = c.execute("SELECT * FROM cars WHERE user_id = ?;", (username,)).fetchall()[0]
+    upgrades = list(c.execute("SELECT * FROM cars WHERE user_id = ?;", (username,)).fetchall()[0])
     for i in range(3, len(upgrades)):
         upgrades[i] += 1;
     db.close()
